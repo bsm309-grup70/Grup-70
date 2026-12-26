@@ -1,0 +1,1645 @@
+[     0.337 ms] Üretici-tüketici sistemi başlıyor: config/deney5.conf / deney5
+[     0.346 ms] Yapılandırma: çalışma süresi 60 sn, iç içe kilit modu kapalı
+[     0.347 ms]   Tampon A : kapasite 5
+[     0.347 ms]   Tampon B : kapasite 5
+[     0.348 ms]   P1   üretici : her 100 ms'de A tamponuna üretir
+[     0.348 ms]   P2   üretici : her 100 ms'de A tamponuna üretir
+[     0.349 ms]   C1   tüketici: A'den tüketir, 10 ms işler, B'ye üretir
+[     0.349 ms]   C2   tüketici: A'den tüketir, 10 ms işler, B'ye üretir
+[     0.349 ms]   C3   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.350 ms]   C4   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.350 ms]   C5   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.350 ms]   C6   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.351 ms]   C7   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.351 ms]   C8   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.351 ms]   C9   tüketici: A'den tüketir, 10 ms işler
+[     0.352 ms]   C10  tüketici: A'den tüketir, 10 ms işler
+[     0.357 ms] --- Statik analiz ---
+[     0.358 ms] Döngüsel bağımlılık bulundu: A -> B -> A
+[     0.358 ms]   Döngüden çıkış yapan (yalnızca tüketen) tüketici var; tamponlar boşaltılabildiği sürece kalıcı kilitlenme beklenmez, ama tıkanma olabilir
+[     0.359 ms] --- Çalışma başladı (60 sn) ---
+[     0.406 ms] P1 başladı (üretici, A tamponuna, 100 ms aralıkla)
+[     0.435 ms] P2 başladı (üretici, A tamponuna, 100 ms aralıkla)
+[     0.455 ms] C1 başladı (tüketici, A -> B, 10 ms işlem)
+[     0.457 ms] C1, A kilidini istiyor
+[     0.459 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[     0.459 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[     0.478 ms] C2 başladı (tüketici, A -> B, 10 ms işlem)
+[     0.480 ms] C2, A kilidini istiyor
+[     0.481 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[     0.481 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[     0.510 ms] C4 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.511 ms] C4, B kilidini istiyor
+[     0.512 ms] C4, B kilidini aldı (0.00 ms bekledi)
+[     0.513 ms] C4, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.519 ms] C5 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.521 ms] C5, B kilidini istiyor
+[     0.522 ms] C5, B kilidini aldı (0.00 ms bekledi)
+[     0.522 ms] C5, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.530 ms] C6 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.532 ms] C6, B kilidini istiyor
+[     0.533 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[     0.533 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.550 ms] C7 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.552 ms] C7, B kilidini istiyor
+[     0.553 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[     0.554 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.576 ms] C8 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.579 ms] C8, B kilidini istiyor
+[     0.580 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[     0.581 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.588 ms] C9 başladı (tüketici, A'den, 10 ms işlem)
+[     0.592 ms] C9, A kilidini istiyor
+[     0.593 ms] C9, A kilidini aldı (0.00 ms bekledi)
+[     0.594 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[     0.605 ms] C3 başladı (tüketici, B -> A, 10 ms işlem)
+[     0.607 ms] C3, B kilidini istiyor
+[     0.608 ms] C10 başladı (tüketici, A'den, 10 ms işlem)
+[     0.620 ms] C10, A kilidini istiyor
+[     0.621 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[     0.622 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[     0.608 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[     0.627 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[     0.628 ms] Kilitlenme izleyicisi başladı (periyot 50 ms)
+[   100.627 ms] P2, A kilidini istiyor
+[   100.639 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   100.662 ms] P2, A kilidini bıraktı
+[   100.666 ms] P2 üretti: #1 (değer 379) -> A [1/5]
+[   100.913 ms] C9 uyandı: A tamponunda öğe var (100.31 ms bekledi), A kilidi yine onda
+[   100.969 ms] C9, A kilidini bıraktı
+[   100.971 ms] C9 tüketti: #1 (değer 379) <- A [0/5]
+[   100.977 ms] P1, A kilidini istiyor
+[   100.978 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   100.989 ms] P1, A kilidini bıraktı
+[   100.990 ms] P1 üretti: #2 (değer 986) -> A [1/5]
+[   101.007 ms] C1 uyandı: A tamponunda öğe var (100.55 ms bekledi), A kilidi yine onda
+[   101.009 ms] C1, A kilidini bıraktı
+[   101.010 ms] C1 tüketti: #2 (değer 986) <- A [0/5]
+[   111.109 ms] C9, A kilidini istiyor
+[   111.116 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[   111.117 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[   111.143 ms] C1, B kilidini istiyor
+[   111.148 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   111.169 ms] C1, B kilidini bıraktı
+[   111.171 ms] C1 aktardı: #2 -> B [1/5]
+[   111.172 ms] C1, A kilidini istiyor
+[   111.173 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   111.174 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   111.188 ms] C5 uyandı: B tamponunda öğe var (110.67 ms bekledi), B kilidi yine onda
+[   111.190 ms] C5, B kilidini bıraktı
+[   111.192 ms] C5 tüketti: #2 (değer 905) <- B [0/5]
+[   121.271 ms] C5, A kilidini istiyor
+[   121.278 ms] C5, A kilidini aldı (0.01 ms bekledi)
+[   121.283 ms] C5, A kilidini bıraktı
+[   121.284 ms] C5 aktardı: #2 -> A [1/5]
+[   121.285 ms] C5, B kilidini istiyor
+[   121.286 ms] C5, B kilidini aldı (0.00 ms bekledi)
+[   121.286 ms] C5, B tamponu boş; B kilidini bırakıp bekliyor
+[   121.352 ms] C2 uyandı: A tamponunda öğe var (120.87 ms bekledi), A kilidi yine onda
+[   121.354 ms] C2, A kilidini bıraktı
+[   121.356 ms] C2 tüketti: #2 (değer 338) <- A [0/5]
+[   131.445 ms] C2, B kilidini istiyor
+[   131.452 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[   131.468 ms] C2, B kilidini bıraktı
+[   131.470 ms] C2 aktardı: #2 -> B [1/5]
+[   131.470 ms] C2, A kilidini istiyor
+[   131.471 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[   131.472 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[   131.494 ms] C5 uyandı: B tamponunda öğe var (10.20 ms bekledi), B kilidi yine onda
+[   131.497 ms] C5, B kilidini bıraktı
+[   131.499 ms] C5 tüketti: #2 (değer 369) <- B [0/5]
+[   141.590 ms] C5, A kilidini istiyor
+[   141.596 ms] C5, A kilidini aldı (0.01 ms bekledi)
+[   141.609 ms] C5, A kilidini bıraktı
+[   141.610 ms] C5 aktardı: #2 -> A [1/5]
+[   141.611 ms] C5, B kilidini istiyor
+[   141.612 ms] C5, B kilidini aldı (0.00 ms bekledi)
+[   141.612 ms] C5, B tamponu boş; B kilidini bırakıp bekliyor
+[   141.634 ms] C9 uyandı: A tamponunda öğe var (30.51 ms bekledi), A kilidi yine onda
+[   141.637 ms] C9, A kilidini bıraktı
+[   141.638 ms] C9 tüketti: #2 (değer 586) <- A [0/5]
+[   151.722 ms] C9, A kilidini istiyor
+[   151.728 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[   151.729 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[   200.801 ms] P2, A kilidini istiyor
+[   200.811 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   200.829 ms] P2, A kilidini bıraktı
+[   200.833 ms] P2 üretti: #3 (değer 602) -> A [1/5]
+[   200.879 ms] C10 uyandı: A tamponunda öğe var (200.25 ms bekledi), A kilidi yine onda
+[   200.883 ms] C10, A kilidini bıraktı
+[   200.884 ms] C10 tüketti: #3 (değer 602) <- A [0/5]
+[   201.085 ms] P1, A kilidini istiyor
+[   201.087 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   201.092 ms] P1, A kilidini bıraktı
+[   201.092 ms] P1 üretti: #4 (değer 986) -> A [1/5]
+[   201.098 ms] C1 uyandı: A tamponunda öğe var (89.92 ms bekledi), A kilidi yine onda
+[   201.100 ms] C1, A kilidini bıraktı
+[   201.101 ms] C1 tüketti: #4 (değer 986) <- A [0/5]
+[   211.013 ms] C10, A kilidini istiyor
+[   211.021 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   211.022 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   211.231 ms] C1, B kilidini istiyor
+[   211.238 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   211.256 ms] C1, B kilidini bıraktı
+[   211.258 ms] C1 aktardı: #4 -> B [1/5]
+[   211.259 ms] C1, A kilidini istiyor
+[   211.333 ms] C1, A kilidini aldı (0.07 ms bekledi)
+[   211.335 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   211.278 ms] C6 uyandı: B tamponunda öğe var (210.74 ms bekledi), B kilidi yine onda
+[   211.345 ms] C6, B kilidini bıraktı
+[   211.346 ms] C6 tüketti: #4 (değer 905) <- B [0/5]
+[   221.447 ms] C6, A kilidini istiyor
+[   221.453 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   221.466 ms] C6, A kilidini bıraktı
+[   221.468 ms] C6 aktardı: #4 -> A [1/5]
+[   221.468 ms] C6, B kilidini istiyor
+[   221.469 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   221.470 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   221.500 ms] C10 uyandı: A tamponunda öğe var (10.47 ms bekledi), A kilidi yine onda
+[   221.505 ms] C10, A kilidini bıraktı
+[   221.507 ms] C10 tüketti: #4 (değer 338) <- A [0/5]
+[   231.594 ms] C10, A kilidini istiyor
+[   231.600 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   231.601 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   300.951 ms] P2, A kilidini istiyor
+[   300.961 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   300.982 ms] P2, A kilidini bıraktı
+[   300.986 ms] P2 üretti: #5 (değer 178) -> A [1/5]
+[   301.052 ms] C1 uyandı: A tamponunda öğe var (89.71 ms bekledi), A kilidi yine onda
+[   301.055 ms] C1, A kilidini bıraktı
+[   301.057 ms] C1 tüketti: #5 (değer 178) <- A [0/5]
+[   301.174 ms] P1, A kilidini istiyor
+[   301.176 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   301.187 ms] P1, A kilidini bıraktı
+[   301.188 ms] P1 üretti: #6 (değer 170) -> A [1/5]
+[   301.207 ms] C10 uyandı: A tamponunda öğe var (69.61 ms bekledi), A kilidi yine onda
+[   301.209 ms] C10, A kilidini bıraktı
+[   301.210 ms] C10 tüketti: #6 (değer 170) <- A [0/5]
+[   311.169 ms] C1, B kilidini istiyor
+[   311.176 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   311.190 ms] C1, B kilidini bıraktı
+[   311.192 ms] C1 aktardı: #5 -> B [1/5]
+[   311.192 ms] C1, A kilidini istiyor
+[   311.193 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   311.194 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   311.248 ms] C6 uyandı: B tamponunda öğe var (89.77 ms bekledi), B kilidi yine onda
+[   311.253 ms] C6, B kilidini bıraktı
+[   311.255 ms] C6 tüketti: #5 (değer 249) <- B [0/5]
+[   311.282 ms] C10, A kilidini istiyor
+[   311.284 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[   311.285 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   321.401 ms] C6, A kilidini istiyor
+[   321.408 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   321.425 ms] C6, A kilidini bıraktı
+[   321.428 ms] C6 aktardı: #5 -> A [1/5]
+[   321.429 ms] C6, B kilidini istiyor
+[   321.430 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   321.431 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   321.474 ms] C1 uyandı: A tamponunda öğe var (10.28 ms bekledi), A kilidi yine onda
+[   321.478 ms] C1, A kilidini bıraktı
+[   321.479 ms] C1 tüketti: #5 (değer 746) <- A [0/5]
+[   331.630 ms] C1, B kilidini istiyor
+[   331.635 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   331.648 ms] C1, B kilidini bıraktı
+[   331.650 ms] C1 aktardı: #5 -> B [1/5]
+[   331.650 ms] C1, A kilidini istiyor
+[   331.651 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   331.652 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   331.679 ms] C6 uyandı: B tamponunda öğe var (10.24 ms bekledi), B kilidi yine onda
+[   331.683 ms] C6, B kilidini bıraktı
+[   331.685 ms] C6 tüketti: #5 (değer 225) <- B [0/5]
+[   341.826 ms] C6, A kilidini istiyor
+[   341.832 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   341.848 ms] C6, A kilidini bıraktı
+[   341.850 ms] C6 aktardı: #5 -> A [1/5]
+[   341.851 ms] C6, B kilidini istiyor
+[   341.852 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   341.852 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   341.909 ms] C10 uyandı: A tamponunda öğe var (30.62 ms bekledi), A kilidi yine onda
+[   341.912 ms] C10, A kilidini bıraktı
+[   341.914 ms] C10 tüketti: #5 (değer 578) <- A [0/5]
+[   351.997 ms] C10, A kilidini istiyor
+[   352.001 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[   352.033 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   401.135 ms] P2, A kilidini istiyor
+[   401.146 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   401.164 ms] P2, A kilidini bıraktı
+[   401.167 ms] P2 üretti: #7 (değer 130) -> A [1/5]
+[   401.225 ms] C1 uyandı: A tamponunda öğe var (69.57 ms bekledi), A kilidi yine onda
+[   401.229 ms] C1, A kilidini bıraktı
+[   401.231 ms] C1 tüketti: #7 (değer 130) <- A [0/5]
+[   401.274 ms] P1, A kilidini istiyor
+[   401.276 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   401.324 ms] P1, A kilidini bıraktı
+[   401.326 ms] P1 üretti: #8 (değer 703) -> A [1/5]
+[   401.359 ms] C10 uyandı: A tamponunda öğe var (49.32 ms bekledi), A kilidi yine onda
+[   401.362 ms] C10, A kilidini bıraktı
+[   401.363 ms] C10 tüketti: #8 (değer 703) <- A [0/5]
+[   411.382 ms] C1, B kilidini istiyor
+[   411.391 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   411.410 ms] C1, B kilidini bıraktı
+[   411.413 ms] C1 aktardı: #7 -> B [1/5]
+[   411.414 ms] C1, A kilidini istiyor
+[   411.415 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   411.416 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   411.525 ms] C10, A kilidini istiyor
+[   411.527 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[   411.528 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   411.536 ms] C6 uyandı: B tamponunda öğe var (69.68 ms bekledi), B kilidi yine onda
+[   411.540 ms] C6, B kilidini bıraktı
+[   411.542 ms] C6 tüketti: #7 (değer 913) <- B [0/5]
+[   421.682 ms] C6, A kilidini istiyor
+[   421.689 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   421.706 ms] C6, A kilidini bıraktı
+[   421.708 ms] C6 aktardı: #7 -> A [1/5]
+[   421.709 ms] C6, B kilidini istiyor
+[   421.710 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   421.711 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   421.768 ms] C1 uyandı: A tamponunda öğe var (10.35 ms bekledi), A kilidi yine onda
+[   421.772 ms] C1, A kilidini bıraktı
+[   421.774 ms] C1 tüketti: #7 (değer 394) <- A [0/5]
+[   431.873 ms] C1, B kilidini istiyor
+[   431.882 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   431.899 ms] C1, B kilidini bıraktı
+[   431.902 ms] C1 aktardı: #7 -> B [1/5]
+[   431.903 ms] C1, A kilidini istiyor
+[   431.904 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   431.905 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   431.977 ms] C6 uyandı: B tamponunda öğe var (10.26 ms bekledi), B kilidi yine onda
+[   431.981 ms] C6, B kilidini bıraktı
+[   431.983 ms] C6 tüketti: #7 (değer 761) <- B [0/5]
+[   442.134 ms] C6, A kilidini istiyor
+[   442.140 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   442.159 ms] C6, A kilidini bıraktı
+[   442.161 ms] C6 aktardı: #7 -> A [1/5]
+[   442.161 ms] C6, B kilidini istiyor
+[   442.162 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   442.163 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   442.238 ms] C10 uyandı: A tamponunda öğe var (30.71 ms bekledi), A kilidi yine onda
+[   442.242 ms] C10, A kilidini bıraktı
+[   442.244 ms] C10 tüketti: #7 (değer 330) <- A [0/5]
+[   452.351 ms] C10, A kilidini istiyor
+[   452.359 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   452.360 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   501.327 ms] P2, A kilidini istiyor
+[   501.337 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   501.354 ms] P2, A kilidini bıraktı
+[   501.357 ms] P2 üretti: #9 (değer 960) -> A [1/5]
+[   501.450 ms] P1, A kilidini istiyor
+[   501.451 ms] C1 uyandı: A tamponunda öğe var (69.54 ms bekledi), A kilidi yine onda
+[   501.465 ms] C1, A kilidini bıraktı
+[   501.467 ms] C1 tüketti: #9 (değer 960) <- A [0/5]
+[   501.452 ms] P1, A kilidini bekliyor (kilit C1'de)
+[   501.471 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[   501.488 ms] P1, A kilidini bıraktı
+[   501.489 ms] P1 üretti: #10 (değer 12) -> A [1/5]
+[   501.501 ms] C10 uyandı: A tamponunda öğe var (49.14 ms bekledi), A kilidi yine onda
+[   501.503 ms] C10, A kilidini bıraktı
+[   501.503 ms] C10 tüketti: #10 (değer 12) <- A [0/5]
+[   501.786 ms] BLOKE: C3 501 ms'dir B tamponunda öğe bekliyor
+[   501.787 ms] BLOKE: C4 501 ms'dir B tamponunda öğe bekliyor
+[   501.788 ms] BLOKE: C7 501 ms'dir B tamponunda öğe bekliyor
+[   501.788 ms] BLOKE: C8 501 ms'dir B tamponunda öğe bekliyor
+[   511.623 ms] C1, B kilidini istiyor
+[   511.634 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   511.641 ms] C1, B kilidini bıraktı
+[   511.644 ms] C1 aktardı: #9 -> B [1/5]
+[   511.644 ms] C1, A kilidini istiyor
+[   511.645 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   511.646 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   511.651 ms] C10, A kilidini istiyor
+[   511.657 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   511.658 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   511.667 ms] C6 uyandı: B tamponunda öğe var (69.50 ms bekledi), B kilidi yine onda
+[   511.668 ms] C6, B kilidini bıraktı
+[   511.670 ms] C6 tüketti: #9 (değer 723) <- B [0/5]
+[   521.814 ms] C6, A kilidini istiyor
+[   521.823 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   521.837 ms] C6, A kilidini bıraktı
+[   521.838 ms] C6 aktardı: #9 -> A [1/5]
+[   521.838 ms] C6, B kilidini istiyor
+[   521.839 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   521.840 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   521.903 ms] C1 uyandı: A tamponunda öğe var (10.25 ms bekledi), A kilidi yine onda
+[   521.907 ms] C1, A kilidini bıraktı
+[   521.909 ms] C1 tüketti: #9 (değer 64) <- A [0/5]
+[   532.070 ms] C1, B kilidini istiyor
+[   532.080 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   532.099 ms] C1, B kilidini bıraktı
+[   532.101 ms] C1 aktardı: #9 -> B [1/5]
+[   532.102 ms] C1, A kilidini istiyor
+[   532.104 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   532.105 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   532.124 ms] C6 uyandı: B tamponunda öğe var (10.28 ms bekledi), B kilidi yine onda
+[   532.128 ms] C6, B kilidini bıraktı
+[   532.129 ms] C6 tüketti: #9 (değer 451) <- B [0/5]
+[   542.265 ms] C6, A kilidini istiyor
+[   542.272 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   542.288 ms] C6, A kilidini bıraktı
+[   542.290 ms] C6 aktardı: #9 -> A [1/5]
+[   542.291 ms] C6, B kilidini istiyor
+[   542.316 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   542.317 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   542.359 ms] C10 uyandı: A tamponunda öğe var (30.70 ms bekledi), A kilidi yine onda
+[   542.362 ms] C10, A kilidini bıraktı
+[   542.364 ms] C10 tüketti: #9 (değer 160) <- A [0/5]
+[   552.447 ms] C10, A kilidini istiyor
+[   552.452 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   552.453 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   601.471 ms] P2, A kilidini istiyor
+[   601.479 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   601.492 ms] P2, A kilidini bıraktı
+[   601.495 ms] P2 üretti: #11 (değer 799) -> A [1/5]
+[   601.519 ms] C1 uyandı: A tamponunda öğe var (69.41 ms bekledi), A kilidi yine onda
+[   601.521 ms] C1, A kilidini bıraktı
+[   601.522 ms] C1 tüketti: #11 (değer 799) <- A [0/5]
+[   601.580 ms] P1, A kilidini istiyor
+[   601.581 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   601.591 ms] P1, A kilidini bıraktı
+[   601.592 ms] P1 üretti: #12 (değer 718) -> A [1/5]
+[   601.603 ms] C10 uyandı: A tamponunda öğe var (49.15 ms bekledi), A kilidi yine onda
+[   601.604 ms] C10, A kilidini bıraktı
+[   601.605 ms] C10 tüketti: #12 (değer 718) <- A [0/5]
+[   611.655 ms] C1, B kilidini istiyor
+[   611.660 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   611.665 ms] C1, B kilidini bıraktı
+[   611.666 ms] C1 aktardı: #11 -> B [1/5]
+[   611.667 ms] C1, A kilidini istiyor
+[   611.667 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   611.668 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   611.691 ms] C10, A kilidini istiyor
+[   611.697 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   611.698 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   611.706 ms] C6 uyandı: B tamponunda öğe var (69.39 ms bekledi), B kilidi yine onda
+[   611.708 ms] C6, B kilidini bıraktı
+[   611.710 ms] C6 tüketti: #11 (değer 596) <- B [0/5]
+[   621.932 ms] C6, A kilidini istiyor
+[   621.941 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   621.956 ms] C6, A kilidini bıraktı
+[   621.958 ms] C6 aktardı: #11 -> A [1/5]
+[   621.959 ms] C6, B kilidini istiyor
+[   621.960 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   621.960 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   622.020 ms] C1 uyandı: A tamponunda öğe var (10.35 ms bekledi), A kilidi yine onda
+[   622.025 ms] C1, A kilidini bıraktı
+[   622.026 ms] C1 tüketti: #11 (değer 175) <- A [0/5]
+[   632.123 ms] C1, B kilidini istiyor
+[   632.129 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   632.140 ms] C1, B kilidini bıraktı
+[   632.142 ms] C1 aktardı: #11 -> B [1/5]
+[   632.143 ms] C1, A kilidini istiyor
+[   632.143 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   632.144 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   632.169 ms] C6 uyandı: B tamponunda öğe var (10.20 ms bekledi), B kilidi yine onda
+[   632.172 ms] C6, B kilidini bıraktı
+[   632.173 ms] C6 tüketti: #11 (değer 228) <- B [0/5]
+[   642.393 ms] C6, A kilidini istiyor
+[   642.399 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   642.419 ms] C6, A kilidini bıraktı
+[   642.420 ms] C6 aktardı: #11 -> A [1/5]
+[   642.421 ms] C6, B kilidini istiyor
+[   642.422 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   642.423 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   642.485 ms] C10 uyandı: A tamponunda öğe var (30.78 ms bekledi), A kilidi yine onda
+[   642.487 ms] C10, A kilidini bıraktı
+[   642.488 ms] C10 tüketti: #11 (değer 599) <- A [0/5]
+[   652.145 ms] BLOKE: C2 521 ms'dir A tamponunda öğe bekliyor
+[   652.148 ms] BLOKE: C5 511 ms'dir B tamponunda öğe bekliyor
+[   652.148 ms] BLOKE: C9 500 ms'dir A tamponunda öğe bekliyor
+[   652.572 ms] C10, A kilidini istiyor
+[   652.575 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[   652.576 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   701.663 ms] P2, A kilidini istiyor
+[   701.672 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   701.678 ms] P2, A kilidini bıraktı
+[   701.680 ms] P2 üretti: #13 (değer 599) -> A [1/5]
+[   701.687 ms] C1 uyandı: A tamponunda öğe var (69.54 ms bekledi), A kilidi yine onda
+[   701.688 ms] C1, A kilidini bıraktı
+[   701.689 ms] C1 tüketti: #13 (değer 599) <- A [0/5]
+[   701.706 ms] P1, A kilidini istiyor
+[   701.711 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[   701.726 ms] P1, A kilidini bıraktı
+[   701.730 ms] P1 üretti: #14 (değer 649) -> A [1/5]
+[   701.749 ms] C10 uyandı: A tamponunda öğe var (49.17 ms bekledi), A kilidi yine onda
+[   701.750 ms] C10, A kilidini bıraktı
+[   701.750 ms] C10 tüketti: #14 (değer 649) <- A [0/5]
+[   711.827 ms] C1, B kilidini istiyor
+[   711.833 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   711.838 ms] C1, B kilidini bıraktı
+[   711.840 ms] C1 aktardı: #13 -> B [1/5]
+[   711.840 ms] C1, A kilidini istiyor
+[   711.841 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   711.841 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   711.848 ms] C6 uyandı: B tamponunda öğe var (69.42 ms bekledi), B kilidi yine onda
+[   711.850 ms] C6, B kilidini bıraktı
+[   711.850 ms] C6 tüketti: #13 (değer 196) <- B [0/5]
+[   711.898 ms] C10, A kilidini istiyor
+[   711.908 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   711.909 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   721.991 ms] C6, A kilidini istiyor
+[   721.996 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   722.015 ms] C6, A kilidini bıraktı
+[   722.017 ms] C6 aktardı: #13 -> A [1/5]
+[   722.017 ms] C6, B kilidini istiyor
+[   722.018 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   722.018 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   722.104 ms] C1 uyandı: A tamponunda öğe var (10.26 ms bekledi), A kilidi yine onda
+[   722.107 ms] C1, A kilidini bıraktı
+[   722.108 ms] C1 tüketti: #13 (değer 375) <- A [0/5]
+[   732.216 ms] C1, B kilidini istiyor
+[   732.221 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   732.235 ms] C1, B kilidini bıraktı
+[   732.604 ms] C1 aktardı: #13 -> B [1/5]
+[   732.605 ms] C1, A kilidini istiyor
+[   732.606 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   732.607 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   732.344 ms] C6 uyandı: B tamponunda öğe var (10.32 ms bekledi), B kilidi yine onda
+[   732.625 ms] C6, B kilidini bıraktı
+[   732.627 ms] C6 tüketti: #13 (değer 628) <- B [0/5]
+[   742.773 ms] C6, A kilidini istiyor
+[   742.781 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   742.802 ms] C6, A kilidini bıraktı
+[   742.805 ms] C6 aktardı: #13 -> A [1/5]
+[   742.805 ms] C6, B kilidini istiyor
+[   742.806 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   742.809 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   742.844 ms] C10 uyandı: A tamponunda öğe var (30.93 ms bekledi), A kilidi yine onda
+[   742.847 ms] C10, A kilidini bıraktı
+[   742.848 ms] C10 tüketti: #13 (değer 399) <- A [0/5]
+[   752.934 ms] C10, A kilidini istiyor
+[   752.938 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   752.939 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   801.807 ms] P2, A kilidini istiyor
+[   801.814 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   801.828 ms] P2, A kilidini bıraktı
+[   801.831 ms] P2 üretti: #15 (değer 562) -> A [1/5]
+[   801.905 ms] P1, A kilidini istiyor
+[   801.907 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[   801.911 ms] P1, A kilidini bıraktı
+[   801.912 ms] P1 üretti: #16 (değer 513) -> A [2/5]
+[   802.322 ms] C1 uyandı: A tamponunda öğe var (69.71 ms bekledi), A kilidi yine onda
+[   802.335 ms] C1, A kilidini bıraktı
+[   802.336 ms] C1 tüketti: #15 (değer 562) <- A [1/5]
+[   802.340 ms] C10 uyandı: A tamponunda öğe var (49.40 ms bekledi), A kilidi yine onda
+[   802.342 ms] C10, A kilidini bıraktı
+[   802.343 ms] C10 tüketti: #16 (değer 513) <- A [0/5]
+[   812.429 ms] C1, B kilidini istiyor
+[   812.453 ms] C1, B kilidini aldı (0.03 ms bekledi)
+[   812.460 ms] C1, B kilidini bıraktı
+[   812.473 ms] C1 aktardı: #15 -> B [1/5]
+[   812.484 ms] C1, A kilidini istiyor
+[   812.486 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   812.429 ms] C10, A kilidini istiyor
+[   812.495 ms] C10, A kilidini bekliyor (kilit C1'de)
+[   812.497 ms] C6 uyandı: B tamponunda öğe var (69.69 ms bekledi), B kilidi yine onda
+[   812.498 ms] C6, B kilidini bıraktı
+[   812.499 ms] C6 tüketti: #15 (değer 937) <- B [0/5]
+[   812.488 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   812.521 ms] C10, A kilidini aldı (0.09 ms bekledi)
+[   812.522 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   822.619 ms] C6, A kilidini istiyor
+[   822.627 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   822.643 ms] C6, A kilidini bıraktı
+[   822.645 ms] C6 aktardı: #15 -> A [1/5]
+[   822.646 ms] C6, B kilidini istiyor
+[   822.647 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   822.648 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   822.666 ms] C1 uyandı: A tamponunda öğe var (10.17 ms bekledi), A kilidi yine onda
+[   822.669 ms] C1, A kilidini bıraktı
+[   822.671 ms] C1 tüketti: #15 (değer 562) <- A [0/5]
+[   832.758 ms] C1, B kilidini istiyor
+[   832.763 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   832.776 ms] C1, B kilidini bıraktı
+[   832.777 ms] C1 aktardı: #15 -> B [1/5]
+[   832.778 ms] C1, A kilidini istiyor
+[   832.779 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   832.779 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   832.831 ms] C6 uyandı: B tamponunda öğe var (10.18 ms bekledi), B kilidi yine onda
+[   832.836 ms] C6, B kilidini bıraktı
+[   832.838 ms] C6 tüketti: #15 (değer 937) <- B [0/5]
+[   842.932 ms] C6, A kilidini istiyor
+[   842.940 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   842.952 ms] C6, A kilidini bıraktı
+[   842.954 ms] C6 aktardı: #15 -> A [1/5]
+[   842.955 ms] C6, B kilidini istiyor
+[   842.955 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   842.956 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   844.472 ms] C10 uyandı: A tamponunda öğe var (31.95 ms bekledi), A kilidi yine onda
+[   844.476 ms] C10, A kilidini bıraktı
+[   844.522 ms] C10 tüketti: #15 (değer 562) <- A [0/5]
+[   854.705 ms] C10, A kilidini istiyor
+[   854.711 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   854.712 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   901.953 ms] P2, A kilidini istiyor
+[   901.962 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[   901.967 ms] P2, A kilidini bıraktı
+[   901.969 ms] P2 üretti: #17 (değer 450) -> A [1/5]
+[   901.975 ms] C1 uyandı: A tamponunda öğe var (69.20 ms bekledi), A kilidi yine onda
+[   901.976 ms] C1, A kilidini bıraktı
+[   901.977 ms] C1 tüketti: #17 (değer 450) <- A [0/5]
+[   901.989 ms] P1, A kilidini istiyor
+[   902.074 ms] P1, A kilidini aldı (0.09 ms bekledi)
+[   902.091 ms] P1, A kilidini bıraktı
+[   902.095 ms] P1 üretti: #18 (değer 37) -> A [1/5]
+[   902.111 ms] C10 uyandı: A tamponunda öğe var (47.40 ms bekledi), A kilidi yine onda
+[   902.112 ms] C10, A kilidini bıraktı
+[   902.113 ms] C10 tüketti: #18 (değer 37) <- A [0/5]
+[   912.077 ms] C1, B kilidini istiyor
+[   912.083 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   912.095 ms] C1, B kilidini bıraktı
+[   912.097 ms] C1 aktardı: #17 -> B [1/5]
+[   912.098 ms] C1, A kilidini istiyor
+[   912.099 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   912.100 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   912.158 ms] C6 uyandı: B tamponunda öğe var (69.19 ms bekledi), B kilidi yine onda
+[   912.164 ms] C6, B kilidini bıraktı
+[   912.166 ms] C6 tüketti: #17 (değer 153) <- B [0/5]
+[   912.194 ms] C10, A kilidini istiyor
+[   912.195 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[   912.196 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[   922.281 ms] C6, A kilidini istiyor
+[   922.286 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   922.323 ms] C6, A kilidini bıraktı
+[   922.325 ms] C6 aktardı: #17 -> A [1/5]
+[   922.326 ms] C6, B kilidini istiyor
+[   922.327 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   922.327 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   922.339 ms] C1 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[   922.342 ms] C1, A kilidini bıraktı
+[   922.343 ms] C1 tüketti: #17 (değer 74) <- A [0/5]
+[   932.433 ms] C1, B kilidini istiyor
+[   932.438 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[   932.449 ms] C1, B kilidini bıraktı
+[   932.450 ms] C1 aktardı: #17 -> B [1/5]
+[   932.451 ms] C1, A kilidini istiyor
+[   932.451 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[   932.452 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[   932.465 ms] C6 uyandı: B tamponunda öğe var (10.13 ms bekledi), B kilidi yine onda
+[   932.467 ms] C6, B kilidini bıraktı
+[   932.468 ms] C6 tüketti: #17 (değer 521) <- B [0/5]
+[   942.568 ms] C6, A kilidini istiyor
+[   942.573 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[   942.585 ms] C6, A kilidini bıraktı
+[   942.586 ms] C6 aktardı: #17 -> A [1/5]
+[   942.587 ms] C6, B kilidini istiyor
+[   942.587 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[   942.588 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[   942.609 ms] C10 uyandı: A tamponunda öğe var (30.41 ms bekledi), A kilidi yine onda
+[   942.611 ms] C10, A kilidini bıraktı
+[   942.612 ms] C10 tüketti: #17 (değer 650) <- A [0/5]
+[   952.695 ms] C10, A kilidini istiyor
+[   952.700 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[   952.701 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1002.079 ms] P2, A kilidini istiyor
+[  1002.086 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[  1002.101 ms] P2, A kilidini bıraktı
+[  1002.103 ms] P2 üretti: #19 (değer 540) -> A [1/5]
+[  1002.133 ms] C1 uyandı: A tamponunda öğe var (69.68 ms bekledi), A kilidi yine onda
+[  1002.136 ms] C1, A kilidini bıraktı
+[  1002.138 ms] C1 tüketti: #19 (değer 540) <- A [0/5]
+[  1002.169 ms] P1, A kilidini istiyor
+[  1002.171 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[  1002.184 ms] P1, A kilidini bıraktı
+[  1002.185 ms] P1 üretti: #20 (değer 139) -> A [1/5]
+[  1002.208 ms] C10 uyandı: A tamponunda öğe var (49.51 ms bekledi), A kilidi yine onda
+[  1002.241 ms] C10, A kilidini bıraktı
+[  1002.242 ms] C10 tüketti: #20 (değer 139) <- A [0/5]
+[  1012.243 ms] C1, B kilidini istiyor
+[  1012.250 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1012.262 ms] C1, B kilidini bıraktı
+[  1012.264 ms] C1 aktardı: #19 -> B [1/5]
+[  1012.265 ms] C1, A kilidini istiyor
+[  1012.265 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1012.266 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1012.374 ms] C10, A kilidini istiyor
+[  1012.376 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[  1012.377 ms] C6 uyandı: B tamponunda öğe var (69.78 ms bekledi), B kilidi yine onda
+[  1012.390 ms] C6, B kilidini bıraktı
+[  1012.392 ms] C6 tüketti: #19 (değer 783) <- B [0/5]
+[  1012.377 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1022.736 ms] C6, A kilidini istiyor
+[  1022.744 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[  1022.763 ms] C6, A kilidini bıraktı
+[  1022.765 ms] C6 aktardı: #19 -> A [1/5]
+[  1022.766 ms] C6, B kilidini istiyor
+[  1022.767 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[  1022.768 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[  1022.865 ms] C1 uyandı: A tamponunda öğe var (10.59 ms bekledi), A kilidi yine onda
+[  1022.871 ms] C1, A kilidini bıraktı
+[  1022.873 ms] C1 tüketti: #19 (değer 484) <- A [0/5]
+[  1032.964 ms] C1, B kilidini istiyor
+[  1032.972 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1032.988 ms] C1, B kilidini bıraktı
+[  1032.991 ms] C1 aktardı: #19 -> B [1/5]
+[  1032.991 ms] C1, A kilidini istiyor
+[  1032.992 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1032.993 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1033.082 ms] C6 uyandı: B tamponunda öğe var (10.31 ms bekledi), B kilidi yine onda
+[  1033.087 ms] C6, B kilidini bıraktı
+[  1033.090 ms] C6 tüketti: #19 (değer 391) <- B [0/5]
+[  1043.239 ms] C6, A kilidini istiyor
+[  1043.245 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[  1043.262 ms] C6, A kilidini bıraktı
+[  1043.264 ms] C6 aktardı: #19 -> A [1/5]
+[  1043.264 ms] C6, B kilidini istiyor
+[  1043.265 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[  1043.266 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[  1043.370 ms] C10 uyandı: A tamponunda öğe var (30.99 ms bekledi), A kilidi yine onda
+[  1043.375 ms] C10, A kilidini bıraktı
+[  1043.377 ms] C10 tüketti: #19 (değer 740) <- A [0/5]
+[  1053.518 ms] C10, A kilidini istiyor
+[  1053.525 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1053.526 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1102.229 ms] P2, A kilidini istiyor
+[  1102.239 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[  1102.256 ms] P2, A kilidini bıraktı
+[  1102.259 ms] P2 üretti: #21 (değer 720) -> A [1/5]
+[  1102.329 ms] P1, A kilidini istiyor
+[  1102.331 ms] P1, A kilidini aldı (0.00 ms bekledi)
+[  1102.340 ms] P1, A kilidini bıraktı
+[  1102.340 ms] P1 üretti: #22 (değer 463) -> A [2/5]
+[  1102.352 ms] C1 uyandı: A tamponunda öğe var (69.35 ms bekledi), A kilidi yine onda
+[  1102.358 ms] C1, A kilidini bıraktı
+[  1102.361 ms] C1 tüketti: #21 (değer 720) <- A [1/5]
+[  1102.372 ms] C10 uyandı: A tamponunda öğe var (48.85 ms bekledi), A kilidi yine onda
+[  1102.374 ms] C10, A kilidini bıraktı
+[  1102.375 ms] C10 tüketti: #22 (değer 463) <- A [0/5]
+[  1112.481 ms] C1, B kilidini istiyor
+[  1112.502 ms] C1, B kilidini aldı (0.02 ms bekledi)
+[  1112.485 ms] C10, A kilidini istiyor
+[  1112.529 ms] C10, A kilidini aldı (0.05 ms bekledi)
+[  1112.530 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1112.509 ms] C1, B kilidini bıraktı
+[  1112.536 ms] C1 aktardı: #21 -> B [1/5]
+[  1112.536 ms] C1, A kilidini istiyor
+[  1112.538 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1112.538 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1112.540 ms] C6 uyandı: B tamponunda öğe var (69.27 ms bekledi), B kilidi yine onda
+[  1112.542 ms] C6, B kilidini bıraktı
+[  1112.545 ms] C6 tüketti: #21 (değer 43) <- B [0/5]
+[  1122.703 ms] C6, A kilidini istiyor
+[  1122.713 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[  1122.733 ms] C6, A kilidini bıraktı
+[  1122.802 ms] C6 aktardı: #21 -> A [1/5]
+[  1122.803 ms] C6, B kilidini istiyor
+[  1122.805 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[  1122.806 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[  1122.780 ms] C10 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[  1122.829 ms] C10, A kilidini bıraktı
+[  1122.831 ms] C10 tüketti: #21 (değer 304) <- A [0/5]
+[  1132.924 ms] C10, A kilidini istiyor
+[  1132.931 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1132.932 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1202.402 ms] P1, A kilidini istiyor
+[  1202.425 ms] P1, A kilidini aldı (0.03 ms bekledi)
+[  1202.430 ms] P1, A kilidini bıraktı
+[  1202.433 ms] P1 üretti: #23 (değer 553) -> A [1/5]
+[  1202.407 ms] P2, A kilidini istiyor
+[  1202.472 ms] P2, A kilidini bekliyor (kilit C1'de)
+[  1202.443 ms] C1 uyandı: A tamponunda öğe var (89.90 ms bekledi), A kilidi yine onda
+[  1202.505 ms] C1, A kilidini bıraktı
+[  1202.506 ms] C1 tüketti: #23 (değer 553) <- A [0/5]
+[  1202.521 ms] P2, A kilidini aldı (0.12 ms bekledi)
+[  1202.534 ms] P2, A kilidini bıraktı
+[  1202.538 ms] P2 üretti: #24 (değer 903) -> A [1/5]
+[  1202.562 ms] C10 uyandı: A tamponunda öğe var (69.63 ms bekledi), A kilidi yine onda
+[  1202.564 ms] C10, A kilidini bıraktı
+[  1202.565 ms] C10 tüketti: #24 (değer 903) <- A [0/5]
+[  1212.621 ms] C1, B kilidini istiyor
+[  1212.629 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1212.631 ms] C10, A kilidini istiyor
+[  1212.637 ms] C1, B kilidini bıraktı
+[  1212.640 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1212.642 ms] C1 aktardı: #23 -> B [1/5]
+[  1212.648 ms] C1, A kilidini istiyor
+[  1212.649 ms] C6 uyandı: B tamponunda öğe var (89.84 ms bekledi), B kilidi yine onda
+[  1212.662 ms] C6, B kilidini bıraktı
+[  1212.664 ms] C6 tüketti: #23 (değer 874) <- B [0/5]
+[  1212.650 ms] C1, A kilidini bekliyor (kilit C10'de)
+[  1212.642 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1212.686 ms] C1, A kilidini aldı (0.04 ms bekledi)
+[  1212.687 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1222.780 ms] C6, A kilidini istiyor
+[  1222.788 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[  1222.802 ms] C6, A kilidini bıraktı
+[  1222.805 ms] C6 aktardı: #23 -> A [1/5]
+[  1222.806 ms] C6, B kilidini istiyor
+[  1222.807 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[  1222.808 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[  1222.878 ms] C10 uyandı: A tamponunda öğe var (10.23 ms bekledi), A kilidi yine onda
+[  1222.886 ms] C10, A kilidini bıraktı
+[  1222.889 ms] C10 tüketti: #23 (değer 121) <- A [0/5]
+[  1232.985 ms] C10, A kilidini istiyor
+[  1232.995 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1232.996 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1302.619 ms] P1, A kilidini istiyor
+[  1302.632 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  1302.650 ms] P1, A kilidini bıraktı
+[  1302.653 ms] P1 üretti: #25 (değer 863) -> A [1/5]
+[  1302.713 ms] P2, A kilidini istiyor
+[  1302.715 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  1302.719 ms] P2, A kilidini bıraktı
+[  1302.720 ms] P2 üretti: #26 (değer 449) -> A [2/5]
+[  1302.742 ms] C1 uyandı: A tamponunda öğe var (90.04 ms bekledi), A kilidi yine onda
+[  1302.758 ms] C1, A kilidini bıraktı
+[  1302.761 ms] C1 tüketti: #25 (değer 863) <- A [1/5]
+[  1302.770 ms] C10 uyandı: A tamponunda öğe var (69.77 ms bekledi), A kilidi yine onda
+[  1302.773 ms] C10, A kilidini bıraktı
+[  1302.774 ms] C10 tüketti: #26 (değer 449) <- A [0/5]
+[  1312.860 ms] C1, B kilidini istiyor
+[  1312.881 ms] C1, B kilidini aldı (0.02 ms bekledi)
+[  1312.887 ms] C1, B kilidini bıraktı
+[  1312.864 ms] C10, A kilidini istiyor
+[  1312.896 ms] C6 uyandı: B tamponunda öğe var (90.09 ms bekledi), B kilidi yine onda
+[  1312.897 ms] C6, B kilidini bıraktı
+[  1312.898 ms] C6 tüketti: #25 (değer 44) <- B [0/5]
+[  1312.912 ms] C10, A kilidini aldı (0.05 ms bekledi)
+[  1312.914 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1312.889 ms] C1 aktardı: #25 -> B [1/5]
+[  1312.975 ms] C1, A kilidini istiyor
+[  1312.976 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1312.977 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1323.007 ms] C6, A kilidini istiyor
+[  1323.013 ms] C6, A kilidini aldı (0.01 ms bekledi)
+[  1323.026 ms] C6, A kilidini bıraktı
+[  1323.027 ms] C6 aktardı: #25 -> A [1/5]
+[  1323.028 ms] C6, B kilidini istiyor
+[  1323.029 ms] C6, B kilidini aldı (0.00 ms bekledi)
+[  1323.029 ms] C6, B tamponu boş; B kilidini bırakıp bekliyor
+[  1323.065 ms] C10 uyandı: A tamponunda öğe var (10.14 ms bekledi), A kilidi yine onda
+[  1323.070 ms] C10, A kilidini bıraktı
+[  1323.073 ms] C10 tüketti: #25 (değer 311) <- A [0/5]
+[  1333.166 ms] C10, A kilidini istiyor
+[  1333.173 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1333.175 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1402.753 ms] P1, A kilidini istiyor
+[  1402.761 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  1402.765 ms] P1, A kilidini bıraktı
+[  1402.767 ms] P1 üretti: #27 (değer 966) -> A [1/5]
+[  1402.780 ms] P2, A kilidini istiyor
+[  1402.787 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[  1402.801 ms] P2, A kilidini bıraktı
+[  1402.805 ms] P2 üretti: #28 (değer 738) -> A [2/5]
+[  1402.811 ms] C1 uyandı: A tamponunda öğe var (89.83 ms bekledi), A kilidi yine onda
+[  1402.813 ms] C1, A kilidini bıraktı
+[  1402.814 ms] C1 tüketti: #27 (değer 966) <- A [1/5]
+[  1402.822 ms] C10 uyandı: A tamponunda öğe var (69.65 ms bekledi), A kilidi yine onda
+[  1402.824 ms] C10, A kilidini bıraktı
+[  1402.824 ms] C10 tüketti: #28 (değer 738) <- A [0/5]
+[  1412.911 ms] C1, B kilidini istiyor
+[  1412.928 ms] C1, B kilidini aldı (0.02 ms bekledi)
+[  1412.933 ms] C1, B kilidini bıraktı
+[  1412.935 ms] C1 aktardı: #27 -> B [1/5]
+[  1412.935 ms] C1, A kilidini istiyor
+[  1412.936 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1412.937 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1412.913 ms] C10, A kilidini istiyor
+[  1412.955 ms] C10, A kilidini aldı (0.04 ms bekledi)
+[  1412.956 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1412.941 ms] C7 uyandı: B tamponunda öğe var (1412.39 ms bekledi), B kilidi yine onda
+[  1412.964 ms] C7, B kilidini bıraktı
+[  1412.965 ms] C7 tüketti: #27 (değer 765) <- B [0/5]
+[  1423.088 ms] C7, A kilidini istiyor
+[  1423.095 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1423.109 ms] C7, A kilidini bıraktı
+[  1423.111 ms] C7 aktardı: #27 -> A [1/5]
+[  1423.111 ms] C7, B kilidini istiyor
+[  1423.112 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1423.113 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1423.163 ms] C1 uyandı: A tamponunda öğe var (10.22 ms bekledi), A kilidi yine onda
+[  1423.168 ms] C1, A kilidini bıraktı
+[  1423.170 ms] C1 tüketti: #27 (değer 358) <- A [0/5]
+[  1433.356 ms] C1, B kilidini istiyor
+[  1433.362 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1433.375 ms] C1, B kilidini bıraktı
+[  1433.377 ms] C1 aktardı: #27 -> B [1/5]
+[  1433.378 ms] C1, A kilidini istiyor
+[  1433.379 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1433.379 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1433.420 ms] C7 uyandı: B tamponunda öğe var (10.30 ms bekledi), B kilidi yine onda
+[  1433.424 ms] C7, B kilidini bıraktı
+[  1433.425 ms] C7 tüketti: #27 (değer 509) <- B [0/5]
+[  1443.556 ms] C7, A kilidini istiyor
+[  1443.565 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1443.578 ms] C7, A kilidini bıraktı
+[  1443.580 ms] C7 aktardı: #27 -> A [1/5]
+[  1443.581 ms] C7, B kilidini istiyor
+[  1443.582 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1443.582 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1443.637 ms] C10 uyandı: A tamponunda öğe var (30.65 ms bekledi), A kilidi yine onda
+[  1443.640 ms] C10, A kilidini bıraktı
+[  1443.642 ms] C10 tüketti: #27 (değer 566) <- A [0/5]
+[  1453.731 ms] C10, A kilidini istiyor
+[  1453.736 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1453.737 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1502.878 ms] P1, A kilidini istiyor
+[  1502.935 ms] P1, A kilidini aldı (0.06 ms bekledi)
+[  1502.939 ms] P1, A kilidini bıraktı
+[  1502.942 ms] P1 üretti: #29 (değer 366) -> A [1/5]
+[  1502.950 ms] C1 uyandı: A tamponunda öğe var (69.57 ms bekledi), A kilidi yine onda
+[  1502.951 ms] C1, A kilidini bıraktı
+[  1502.952 ms] C1 tüketti: #29 (değer 366) <- A [0/5]
+[  1502.917 ms] P2, A kilidini istiyor
+[  1502.965 ms] P2, A kilidini aldı (0.05 ms bekledi)
+[  1502.978 ms] P2, A kilidini bıraktı
+[  1502.980 ms] P2 üretti: #30 (değer 1) -> A [1/5]
+[  1503.005 ms] C10 uyandı: A tamponunda öğe var (49.27 ms bekledi), A kilidi yine onda
+[  1503.007 ms] C10, A kilidini bıraktı
+[  1503.007 ms] C10 tüketti: #30 (değer 1) <- A [0/5]
+[  1513.085 ms] C1, B kilidini istiyor
+[  1513.104 ms] C1, B kilidini aldı (0.02 ms bekledi)
+[  1513.107 ms] C1, B kilidini bıraktı
+[  1513.109 ms] C1 aktardı: #29 -> B [1/5]
+[  1513.110 ms] C1, A kilidini istiyor
+[  1513.110 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1513.111 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1513.085 ms] C10, A kilidini istiyor
+[  1513.159 ms] C10, A kilidini aldı (0.08 ms bekledi)
+[  1513.160 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1513.166 ms] C7 uyandı: B tamponunda öğe var (69.58 ms bekledi), B kilidi yine onda
+[  1513.167 ms] C7, B kilidini bıraktı
+[  1513.169 ms] C7 tüketti: #29 (değer 565) <- B [0/5]
+[  1523.276 ms] C7, A kilidini istiyor
+[  1523.284 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1523.321 ms] C7, A kilidini bıraktı
+[  1523.323 ms] C7 aktardı: #29 -> A [1/5]
+[  1523.324 ms] C7, B kilidini istiyor
+[  1523.325 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1523.325 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1523.366 ms] C1 uyandı: A tamponunda öğe var (10.25 ms bekledi), A kilidi yine onda
+[  1523.370 ms] C1, A kilidini bıraktı
+[  1523.372 ms] C1 tüketti: #29 (değer 958) <- A [0/5]
+[  1533.465 ms] C1, B kilidini istiyor
+[  1533.469 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1533.481 ms] C1, B kilidini bıraktı
+[  1533.482 ms] C1 aktardı: #29 -> B [1/5]
+[  1533.483 ms] C1, A kilidini istiyor
+[  1533.483 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1533.484 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1533.503 ms] C7 uyandı: B tamponunda öğe var (10.17 ms bekledi), B kilidi yine onda
+[  1533.507 ms] C7, B kilidini bıraktı
+[  1533.508 ms] C7 tüketti: #29 (değer 709) <- B [0/5]
+[  1543.671 ms] C7, A kilidini istiyor
+[  1543.677 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1543.766 ms] C7, A kilidini bıraktı
+[  1543.768 ms] C7 aktardı: #29 -> A [1/5]
+[  1543.769 ms] C7, B kilidini istiyor
+[  1543.770 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1543.770 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1543.790 ms] C10 uyandı: A tamponunda öğe var (30.63 ms bekledi), A kilidi yine onda
+[  1543.792 ms] C10, A kilidini bıraktı
+[  1543.793 ms] C10 tüketti: #29 (değer 966) <- A [0/5]
+[  1553.881 ms] C10, A kilidini istiyor
+[  1553.886 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1553.887 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1603.052 ms] P1, A kilidini istiyor
+[  1603.063 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  1603.082 ms] P1, A kilidini bıraktı
+[  1603.086 ms] P1 üretti: #31 (değer 110) -> A [1/5]
+[  1603.163 ms] P2, A kilidini istiyor
+[  1603.165 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  1603.169 ms] P2, A kilidini bıraktı
+[  1603.170 ms] P2 üretti: #32 (değer 795) -> A [2/5]
+[  1603.179 ms] C10 uyandı: A tamponunda öğe var (49.29 ms bekledi), A kilidi yine onda
+[  1603.181 ms] C10, A kilidini bıraktı
+[  1603.182 ms] C10 tüketti: #31 (değer 110) <- A [1/5]
+[  1603.197 ms] C1 uyandı: A tamponunda öğe var (69.70 ms bekledi), A kilidi yine onda
+[  1603.202 ms] C1, A kilidini bıraktı
+[  1603.205 ms] C1 tüketti: #32 (değer 795) <- A [0/5]
+[  1613.282 ms] C10, A kilidini istiyor
+[  1613.291 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1613.310 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1613.372 ms] C1, B kilidini istiyor
+[  1613.378 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1613.394 ms] C1, B kilidini bıraktı
+[  1613.395 ms] C1 aktardı: #32 -> B [1/5]
+[  1613.396 ms] C1, A kilidini istiyor
+[  1613.397 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1613.398 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1613.411 ms] C7 uyandı: B tamponunda öğe var (69.64 ms bekledi), B kilidi yine onda
+[  1613.414 ms] C7, B kilidini bıraktı
+[  1613.415 ms] C7 tüketti: #32 (değer 568) <- B [0/5]
+[  1623.503 ms] C7, A kilidini istiyor
+[  1623.512 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1623.528 ms] C7, A kilidini bıraktı
+[  1623.530 ms] C7 aktardı: #32 -> A [1/5]
+[  1623.531 ms] C7, B kilidini istiyor
+[  1623.532 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1623.533 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1623.551 ms] C10 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[  1623.556 ms] C10, A kilidini bıraktı
+[  1623.557 ms] C10 tüketti: #32 (değer 979) <- A [0/5]
+[  1633.644 ms] C10, A kilidini istiyor
+[  1633.651 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1633.652 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1703.178 ms] P1, A kilidini istiyor
+[  1703.189 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  1703.206 ms] P1, A kilidini bıraktı
+[  1703.209 ms] P1 üretti: #33 (değer 296) -> A [1/5]
+[  1703.244 ms] C1 uyandı: A tamponunda öğe var (89.84 ms bekledi), A kilidi yine onda
+[  1703.248 ms] C1, A kilidini bıraktı
+[  1703.250 ms] C1 tüketti: #33 (değer 296) <- A [0/5]
+[  1703.255 ms] P2, A kilidini istiyor
+[  1703.257 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  1703.269 ms] P2, A kilidini bıraktı
+[  1703.271 ms] P2 üretti: #34 (değer 444) -> A [1/5]
+[  1703.328 ms] C10 uyandı: A tamponunda öğe var (69.67 ms bekledi), A kilidi yine onda
+[  1703.329 ms] C10, A kilidini bıraktı
+[  1703.330 ms] C10 tüketti: #34 (değer 444) <- A [0/5]
+[  1713.343 ms] C1, B kilidini istiyor
+[  1713.353 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1713.370 ms] C1, B kilidini bıraktı
+[  1713.373 ms] C1 aktardı: #33 -> B [1/5]
+[  1713.374 ms] C1, A kilidini istiyor
+[  1713.375 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1713.376 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1713.411 ms] C7 uyandı: B tamponunda öğe var (89.87 ms bekledi), B kilidi yine onda
+[  1713.415 ms] C7, B kilidini bıraktı
+[  1713.417 ms] C7 tüketti: #33 (değer 75) <- B [0/5]
+[  1713.423 ms] C10, A kilidini istiyor
+[  1713.425 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[  1713.426 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1723.520 ms] C7, A kilidini istiyor
+[  1723.541 ms] C7, A kilidini aldı (0.02 ms bekledi)
+[  1723.571 ms] C7, A kilidini bıraktı
+[  1723.573 ms] C7 aktardı: #33 -> A [1/5]
+[  1723.573 ms] C7, B kilidini istiyor
+[  1723.574 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1723.575 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1723.655 ms] C1 uyandı: A tamponunda öğe var (10.27 ms bekledi), A kilidi yine onda
+[  1723.660 ms] C1, A kilidini bıraktı
+[  1723.661 ms] C1 tüketti: #33 (değer 528) <- A [0/5]
+[  1733.746 ms] C1, B kilidini istiyor
+[  1733.751 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1733.764 ms] C1, B kilidini bıraktı
+[  1733.765 ms] C1 aktardı: #33 -> B [1/5]
+[  1733.766 ms] C1, A kilidini istiyor
+[  1733.767 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1733.768 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1733.796 ms] C7 uyandı: B tamponunda öğe var (10.21 ms bekledi), B kilidi yine onda
+[  1733.800 ms] C7, B kilidini bıraktı
+[  1733.801 ms] C7 tüketti: #33 (değer 699) <- B [0/5]
+[  1743.899 ms] C7, A kilidini istiyor
+[  1743.905 ms] C7, A kilidini aldı (0.01 ms bekledi)
+[  1743.916 ms] C7, A kilidini bıraktı
+[  1743.918 ms] C7 aktardı: #33 -> A [1/5]
+[  1743.919 ms] C7, B kilidini istiyor
+[  1743.919 ms] C7, B kilidini aldı (0.00 ms bekledi)
+[  1743.920 ms] C7, B tamponu boş; B kilidini bırakıp bekliyor
+[  1743.953 ms] C10 uyandı: A tamponunda öğe var (30.52 ms bekledi), A kilidi yine onda
+[  1743.994 ms] C10, A kilidini bıraktı
+[  1743.996 ms] C10 tüketti: #33 (değer 896) <- A [0/5]
+[  1754.092 ms] C10, A kilidini istiyor
+[  1754.096 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1754.097 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1803.321 ms] P1, A kilidini istiyor
+[  1803.329 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  1803.336 ms] P1, A kilidini bıraktı
+[  1803.338 ms] P1 üretti: #35 (değer 807) -> A [1/5]
+[  1803.346 ms] C1 uyandı: A tamponunda öğe var (69.58 ms bekledi), A kilidi yine onda
+[  1803.348 ms] C1, A kilidini bıraktı
+[  1803.348 ms] C1 tüketti: #35 (değer 807) <- A [0/5]
+[  1803.384 ms] P2, A kilidini istiyor
+[  1803.396 ms] P2, A kilidini aldı (0.02 ms bekledi)
+[  1803.416 ms] P2, A kilidini bıraktı
+[  1803.420 ms] P2 üretti: #36 (değer 470) -> A [1/5]
+[  1803.440 ms] C10 uyandı: A tamponunda öğe var (49.34 ms bekledi), A kilidi yine onda
+[  1803.442 ms] C10, A kilidini bıraktı
+[  1803.443 ms] C10 tüketti: #36 (değer 470) <- A [0/5]
+[  1813.436 ms] C1, B kilidini istiyor
+[  1813.443 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1813.455 ms] C1, B kilidini bıraktı
+[  1813.456 ms] C1 aktardı: #35 -> B [1/5]
+[  1813.457 ms] C1, A kilidini istiyor
+[  1813.457 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1813.458 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1813.521 ms] C8 uyandı: B tamponunda öğe var (1812.93 ms bekledi), B kilidi yine onda
+[  1813.524 ms] C10, A kilidini istiyor
+[  1813.526 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[  1813.527 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1813.527 ms] C8, B kilidini bıraktı
+[  1813.530 ms] C8 tüketti: #35 (değer 652) <- B [0/5]
+[  1823.658 ms] C8, A kilidini istiyor
+[  1823.666 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  1823.681 ms] C8, A kilidini bıraktı
+[  1823.684 ms] C8 aktardı: #35 -> A [1/5]
+[  1823.685 ms] C8, B kilidini istiyor
+[  1823.686 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  1823.687 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  1823.708 ms] C1 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[  1823.712 ms] C1, A kilidini bıraktı
+[  1823.713 ms] C1 tüketti: #35 (değer 567) <- A [0/5]
+[  1833.800 ms] C1, B kilidini istiyor
+[  1833.809 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1833.821 ms] C1, B kilidini bıraktı
+[  1833.823 ms] C1 aktardı: #35 -> B [1/5]
+[  1833.823 ms] C1, A kilidini istiyor
+[  1833.824 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1833.825 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1833.859 ms] C8 uyandı: B tamponunda öğe var (10.17 ms bekledi), B kilidi yine onda
+[  1833.864 ms] C8, B kilidini bıraktı
+[  1833.865 ms] C8 tüketti: #35 (değer 972) <- B [0/5]
+[  1843.957 ms] C8, A kilidini istiyor
+[  1843.963 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  1843.976 ms] C8, A kilidini bıraktı
+[  1843.978 ms] C8 aktardı: #35 -> A [1/5]
+[  1843.979 ms] C8, B kilidini istiyor
+[  1843.980 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  1843.980 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  1844.008 ms] C10 uyandı: A tamponunda öğe var (30.48 ms bekledi), A kilidi yine onda
+[  1844.011 ms] C10, A kilidini bıraktı
+[  1844.013 ms] C10 tüketti: #35 (değer 807) <- A [0/5]
+[  1854.101 ms] C10, A kilidini istiyor
+[  1854.106 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1854.107 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1854.539 ms] BLOKE: C6 532 ms'dir B tamponunda öğe bekliyor
+[  1903.432 ms] P1, A kilidini istiyor
+[  1903.443 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  1903.457 ms] P1, A kilidini bıraktı
+[  1903.460 ms] P1 üretti: #37 (değer 346) -> A [1/5]
+[  1903.578 ms] C1 uyandı: A tamponunda öğe var (69.74 ms bekledi), A kilidi yine onda
+[  1903.584 ms] C1, A kilidini bıraktı
+[  1903.587 ms] C1 tüketti: #37 (değer 346) <- A [0/5]
+[  1903.587 ms] P2, A kilidini istiyor
+[  1903.590 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  1903.593 ms] P2, A kilidini bıraktı
+[  1903.631 ms] P2 üretti: #38 (değer 604) -> A [1/5]
+[  1903.637 ms] C10 uyandı: A tamponunda öğe var (49.53 ms bekledi), A kilidi yine onda
+[  1903.638 ms] C10, A kilidini bıraktı
+[  1903.639 ms] C10 tüketti: #38 (değer 604) <- A [0/5]
+[  1913.717 ms] C1, B kilidini istiyor
+[  1913.724 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  1913.730 ms] C1, B kilidini bıraktı
+[  1913.731 ms] C10, A kilidini istiyor
+[  1913.739 ms] C8 uyandı: B tamponunda öğe var (69.76 ms bekledi), B kilidi yine onda
+[  1913.741 ms] C8, B kilidini bıraktı
+[  1913.742 ms] C8 tüketti: #37 (değer 425) <- B [0/5]
+[  1913.751 ms] C10, A kilidini aldı (0.02 ms bekledi)
+[  1913.752 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  1913.732 ms] C1 aktardı: #37 -> B [1/5]
+[  1913.776 ms] C1, A kilidini istiyor
+[  1913.778 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  1913.779 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  1923.885 ms] C8, A kilidini istiyor
+[  1923.895 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  1923.911 ms] C8, A kilidini bıraktı
+[  1923.913 ms] C8 aktardı: #37 -> A [1/5]
+[  1923.914 ms] C8, B kilidini istiyor
+[  1923.915 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  1923.916 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  1923.940 ms] C10 uyandı: A tamponunda öğe var (10.18 ms bekledi), A kilidi yine onda
+[  1923.943 ms] C10, A kilidini bıraktı
+[  1923.945 ms] C10 tüketti: #37 (değer 978) <- A [0/5]
+[  1934.076 ms] C10, A kilidini istiyor
+[  1934.084 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  1934.085 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  2003.541 ms] P1, A kilidini istiyor
+[  2003.548 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  2003.560 ms] P1, A kilidini bıraktı
+[  2003.563 ms] P1 üretti: #39 (değer 900) -> A [1/5]
+[  2003.625 ms] C1 uyandı: A tamponunda öğe var (89.83 ms bekledi), A kilidi yine onda
+[  2003.632 ms] C1, A kilidini bıraktı
+[  2003.635 ms] C1 tüketti: #39 (değer 900) <- A [0/5]
+[  2003.714 ms] P2, A kilidini istiyor
+[  2003.716 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  2003.728 ms] P2, A kilidini bıraktı
+[  2003.728 ms] P2 üretti: #40 (değer 293) -> A [1/5]
+[  2003.748 ms] C10 uyandı: A tamponunda öğe var (69.66 ms bekledi), A kilidi yine onda
+[  2003.750 ms] C10, A kilidini bıraktı
+[  2003.751 ms] C10 tüketti: #40 (değer 293) <- A [0/5]
+[  2013.740 ms] C1, B kilidini istiyor
+[  2013.751 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  2013.769 ms] C1, B kilidini bıraktı
+[  2013.772 ms] C1 aktardı: #39 -> B [1/5]
+[  2013.773 ms] C1, A kilidini istiyor
+[  2013.774 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  2013.774 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  2013.791 ms] C8 uyandı: B tamponunda öğe var (89.87 ms bekledi), B kilidi yine onda
+[  2013.794 ms] C8, B kilidini bıraktı
+[  2013.796 ms] C8 tüketti: #39 (değer 303) <- B [0/5]
+[  2013.835 ms] C10, A kilidini istiyor
+[  2013.837 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[  2013.838 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  2023.883 ms] C8, A kilidini istiyor
+[  2023.889 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  2023.901 ms] C8, A kilidini bıraktı
+[  2023.903 ms] C8 aktardı: #39 -> A [1/5]
+[  2023.904 ms] C8, B kilidini istiyor
+[  2023.904 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  2023.905 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  2023.971 ms] C1 uyandı: A tamponunda öğe var (10.19 ms bekledi), A kilidi yine onda
+[  2023.976 ms] C1, A kilidini bıraktı
+[  2023.978 ms] C1 tüketti: #39 (değer 124) <- A [0/5]
+[  2034.064 ms] C1, B kilidini istiyor
+[  2034.072 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  2034.085 ms] C1, B kilidini bıraktı
+[  2034.087 ms] C1 aktardı: #39 -> B [1/5]
+[  2034.088 ms] C1, A kilidini istiyor
+[  2034.089 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  2034.090 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  2034.103 ms] C8 uyandı: B tamponunda öğe var (10.19 ms bekledi), B kilidi yine onda
+[  2034.105 ms] C8, B kilidini bıraktı
+[  2034.142 ms] C8 tüketti: #39 (değer 871) <- B [0/5]
+[  2044.228 ms] C8, A kilidini istiyor
+[  2044.235 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  2044.247 ms] C8, A kilidini bıraktı
+[  2044.248 ms] C8 aktardı: #39 -> A [1/5]
+[  2044.249 ms] C8, B kilidini istiyor
+[  2044.250 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  2044.251 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  2044.357 ms] C10 uyandı: A tamponunda öğe var (30.51 ms bekledi), A kilidi yine onda
+[  2044.361 ms] C10, A kilidini bıraktı
+[  2044.363 ms] C10 tüketti: #39 (değer 100) <- A [0/5]
+[  2054.451 ms] C10, A kilidini istiyor
+[  2054.457 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  2054.458 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  2103.664 ms] P1, A kilidini istiyor
+[  2103.676 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  2103.692 ms] P1, A kilidini bıraktı
+[  2103.696 ms] P1 üretti: #41 (değer 974) -> A [1/5]
+[  2103.723 ms] C1 uyandı: A tamponunda öğe var (69.63 ms bekledi), A kilidi yine onda
+[  2103.726 ms] C1, A kilidini bıraktı
+[  2103.728 ms] C1 tüketti: #41 (değer 974) <- A [0/5]
+[  2103.811 ms] P2, A kilidini istiyor
+[  2103.813 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  2103.826 ms] P2, A kilidini bıraktı
+[  2103.827 ms] P2 üretti: #42 (değer 388) -> A [1/5]
+[  2103.837 ms] C10 uyandı: A tamponunda öğe var (49.38 ms bekledi), A kilidi yine onda
+[  2103.838 ms] C10, A kilidini bıraktı
+[  2103.839 ms] C10 tüketti: #42 (değer 388) <- A [0/5]
+[  2113.818 ms] C1, B kilidini istiyor
+[  2113.826 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  2113.839 ms] C1, B kilidini bıraktı
+[  2113.842 ms] C1 aktardı: #41 -> B [1/5]
+[  2113.842 ms] C1, A kilidini istiyor
+[  2113.843 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  2113.844 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  2113.868 ms] C8 uyandı: B tamponunda öğe var (69.61 ms bekledi), B kilidi yine onda
+[  2113.872 ms] C8, B kilidini bıraktı
+[  2113.874 ms] C8 tüketti: #41 (değer 821) <- B [0/5]
+[  2113.918 ms] C10, A kilidini istiyor
+[  2113.920 ms] C10, A kilidini aldı (0.00 ms bekledi)
+[  2113.920 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  2124.035 ms] C8, A kilidini istiyor
+[  2124.044 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  2124.061 ms] C8, A kilidini bıraktı
+[  2124.063 ms] C8 aktardı: #41 -> A [1/5]
+[  2124.064 ms] C8, B kilidini istiyor
+[  2124.065 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  2124.066 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  2124.088 ms] C1 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[  2124.092 ms] C1, A kilidini bıraktı
+[  2124.093 ms] C1 tüketti: #41 (değer 750) <- A [0/5]
+[  2134.178 ms] C1, B kilidini istiyor
+[  2134.185 ms] C1, B kilidini aldı (0.01 ms bekledi)
+[  2134.196 ms] C1, B kilidini bıraktı
+[  2134.198 ms] C1 aktardı: #41 -> B [1/5]
+[  2134.198 ms] C1, A kilidini istiyor
+[  2134.199 ms] C1, A kilidini aldı (0.00 ms bekledi)
+[  2134.200 ms] C1, A tamponu boş; A kilidini bırakıp bekliyor
+[  2134.218 ms] C8 uyandı: B tamponunda öğe var (10.15 ms bekledi), B kilidi yine onda
+[  2134.221 ms] C8, B kilidini bıraktı
+[  2134.223 ms] C8 tüketti: #41 (değer 253) <- B [0/5]
+[  2144.350 ms] C8, A kilidini istiyor
+[  2144.356 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  2144.371 ms] C8, A kilidini bıraktı
+[  2144.372 ms] C8 aktardı: #41 -> A [1/5]
+[  2144.373 ms] C8, B kilidini istiyor
+[  2144.374 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  2144.375 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  2144.390 ms] C10 uyandı: A tamponunda öğe var (30.46 ms bekledi), A kilidi yine onda
+[  2144.393 ms] C10, A kilidini bıraktı
+[  2144.395 ms] C10 tüketti: #41 (değer 774) <- A [0/5]
+[  2154.492 ms] C10, A kilidini istiyor
+[  2154.501 ms] C10, A kilidini aldı (0.01 ms bekledi)
+[  2154.502 ms] C10, A tamponu boş; A kilidini bırakıp bekliyor
+[  2203.813 ms] P1, A kilidini istiyor
+[  2203.823 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  2203.837 ms] P1, A kilidini bıraktı
+[  2203.840 ms] P1 üretti: #43 (değer 171) -> A [1/5]
+[  2203.917 ms] C9 uyandı: A tamponunda öğe var (2052.18 ms bekledi), A kilidi yine onda
+[  2203.919 ms] P2, A kilidini istiyor
+[  2203.923 ms] P2, A kilidini bekliyor (kilit C9'de)
+[  2203.938 ms] C9, A kilidini bıraktı
+[  2203.940 ms] C9 tüketti: #43 (değer 171) <- A [0/5]
+[  2203.945 ms] P2, A kilidini aldı (0.02 ms bekledi)
+[  2203.956 ms] P2, A kilidini bıraktı
+[  2203.957 ms] P2 üretti: #44 (değer 445) -> A [1/5]
+[  2203.976 ms] C2 uyandı: A tamponunda öğe var (2072.50 ms bekledi), A kilidi yine onda
+[  2203.978 ms] C2, A kilidini bıraktı
+[  2203.978 ms] C2 tüketti: #44 (değer 445) <- A [0/5]
+[  2214.050 ms] C9, A kilidini istiyor
+[  2214.058 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2214.059 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2214.059 ms] C2, B kilidini istiyor
+[  2214.067 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2214.084 ms] C2, B kilidini bıraktı
+[  2214.087 ms] C2 aktardı: #44 -> B [1/5]
+[  2214.088 ms] C2, A kilidini istiyor
+[  2214.089 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2214.090 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2214.098 ms] C8 uyandı: B tamponunda öğe var (69.72 ms bekledi), B kilidi yine onda
+[  2214.106 ms] C8, B kilidini bıraktı
+[  2214.112 ms] C8 tüketti: #44 (değer 118) <- B [0/5]
+[  2224.212 ms] C8, A kilidini istiyor
+[  2224.219 ms] C8, A kilidini aldı (0.01 ms bekledi)
+[  2224.235 ms] C8, A kilidini bıraktı
+[  2224.237 ms] C8 aktardı: #44 -> A [1/5]
+[  2224.238 ms] C8, B kilidini istiyor
+[  2224.239 ms] C8, B kilidini aldı (0.00 ms bekledi)
+[  2224.239 ms] C8, B tamponu boş; B kilidini bırakıp bekliyor
+[  2224.363 ms] C9 uyandı: A tamponunda öğe var (10.30 ms bekledi), A kilidi yine onda
+[  2224.368 ms] C9, A kilidini bıraktı
+[  2224.370 ms] C9 tüketti: #44 (değer 829) <- A [0/5]
+[  2234.457 ms] C9, A kilidini istiyor
+[  2234.464 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2234.466 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2255.348 ms] BLOKE: C7 511 ms'dir B tamponunda öğe bekliyor
+[  2304.091 ms] P1, A kilidini istiyor
+[  2304.117 ms] P1, A kilidini aldı (0.03 ms bekledi)
+[  2304.125 ms] P1, A kilidini bıraktı
+[  2304.129 ms] P1 üretti: #45 (değer 633) -> A [1/5]
+[  2304.093 ms] P2, A kilidini istiyor
+[  2304.160 ms] P2, A kilidini bekliyor (kilit C2'de)
+[  2304.142 ms] C2 uyandı: A tamponunda öğe var (90.05 ms bekledi), A kilidi yine onda
+[  2304.185 ms] C2, A kilidini bıraktı
+[  2304.187 ms] C2 tüketti: #45 (değer 633) <- A [0/5]
+[  2304.196 ms] P2, A kilidini aldı (0.11 ms bekledi)
+[  2304.208 ms] P2, A kilidini bıraktı
+[  2304.210 ms] P2 üretti: #46 (değer 43) -> A [1/5]
+[  2304.229 ms] C9 uyandı: A tamponunda öğe var (69.76 ms bekledi), A kilidi yine onda
+[  2304.231 ms] C9, A kilidini bıraktı
+[  2304.232 ms] C9 tüketti: #46 (değer 43) <- A [0/5]
+[  2314.355 ms] C9, A kilidini istiyor
+[  2314.361 ms] C2, B kilidini istiyor
+[  2314.382 ms] C2, B kilidini aldı (0.02 ms bekledi)
+[  2314.384 ms] C2, B kilidini bıraktı
+[  2314.364 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2314.393 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2314.394 ms] C5 uyandı: B tamponunda öğe var (2172.78 ms bekledi), B kilidi yine onda
+[  2314.396 ms] C5, B kilidini bıraktı
+[  2314.396 ms] C5 tüketti: #45 (değer 434) <- B [0/5]
+[  2314.386 ms] C2 aktardı: #45 -> B [1/5]
+[  2314.401 ms] C2, A kilidini istiyor
+[  2314.402 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2314.403 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2324.530 ms] C5, A kilidini istiyor
+[  2324.540 ms] C5, A kilidini aldı (0.01 ms bekledi)
+[  2324.555 ms] C5, A kilidini bıraktı
+[  2324.558 ms] C5 aktardı: #45 -> A [1/5]
+[  2324.558 ms] C5, B kilidini istiyor
+[  2324.559 ms] C5, B kilidini aldı (0.00 ms bekledi)
+[  2324.560 ms] C5, B tamponu boş; B kilidini bırakıp bekliyor
+[  2324.586 ms] C9 uyandı: A tamponunda öğe var (10.19 ms bekledi), A kilidi yine onda
+[  2324.589 ms] C9, A kilidini bıraktı
+[  2324.591 ms] C9 tüketti: #45 (değer 41) <- A [0/5]
+[  2334.707 ms] C9, A kilidini istiyor
+[  2334.712 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2334.713 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2404.267 ms] P1, A kilidini istiyor
+[  2404.276 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  2404.327 ms] P2, A kilidini istiyor
+[  2404.333 ms] P2, A kilidini bekliyor (kilit P1'de)
+[  2404.335 ms] P1, A kilidini bıraktı
+[  2404.337 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[  2404.338 ms] P1 üretti: #47 (değer 935) -> A [1/5]
+[  2404.344 ms] P2, A kilidini bıraktı
+[  2404.347 ms] P2 üretti: #48 (değer 900) -> A [2/5]
+[  2404.355 ms] C9 uyandı: A tamponunda öğe var (69.64 ms bekledi), A kilidi yine onda
+[  2404.357 ms] C9, A kilidini bıraktı
+[  2404.358 ms] C9 tüketti: #47 (değer 935) <- A [1/5]
+[  2404.364 ms] C2 uyandı: A tamponunda öğe var (89.96 ms bekledi), A kilidi yine onda
+[  2404.365 ms] C2, A kilidini bıraktı
+[  2404.366 ms] C2 tüketti: #48 (değer 900) <- A [0/5]
+[  2414.462 ms] C9, A kilidini istiyor
+[  2414.471 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2414.472 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2414.477 ms] C2, B kilidini istiyor
+[  2414.483 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2414.495 ms] C2, B kilidini bıraktı
+[  2414.497 ms] C2 aktardı: #48 -> B [1/5]
+[  2414.498 ms] C2, A kilidini istiyor
+[  2414.499 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2414.500 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2414.535 ms] C4 uyandı: B tamponunda öğe var (2414.02 ms bekledi), B kilidi yine onda
+[  2414.537 ms] C4, B kilidini bıraktı
+[  2414.539 ms] C4 tüketti: #48 (değer 303) <- B [0/5]
+[  2424.647 ms] C4, A kilidini istiyor
+[  2424.656 ms] C4, A kilidini aldı (0.01 ms bekledi)
+[  2424.670 ms] C4, A kilidini bıraktı
+[  2424.673 ms] C4 aktardı: #48 -> A [1/5]
+[  2424.673 ms] C4, B kilidini istiyor
+[  2424.674 ms] C4, B kilidini aldı (0.00 ms bekledi)
+[  2424.675 ms] C4, B tamponu boş; B kilidini bırakıp bekliyor
+[  2424.718 ms] C9 uyandı: A tamponunda öğe var (10.24 ms bekledi), A kilidi yine onda
+[  2424.725 ms] C9, A kilidini bıraktı
+[  2424.726 ms] C9 tüketti: #48 (değer 124) <- A [0/5]
+[  2434.815 ms] C9, A kilidini istiyor
+[  2434.822 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2434.823 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2504.445 ms] P1, A kilidini istiyor
+[  2504.455 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  2504.472 ms] P1, A kilidini bıraktı
+[  2504.475 ms] P1 üretti: #49 (değer 839) -> A [1/5]
+[  2504.529 ms] P2, A kilidini istiyor
+[  2504.535 ms] P2, A kilidini aldı (0.01 ms bekledi)
+[  2504.550 ms] P2, A kilidini bıraktı
+[  2504.552 ms] P2 üretti: #50 (değer 907) -> A [2/5]
+[  2504.563 ms] C2 uyandı: A tamponunda öğe var (90.06 ms bekledi), A kilidi yine onda
+[  2504.564 ms] C2, A kilidini bıraktı
+[  2504.565 ms] C2 tüketti: #49 (değer 839) <- A [1/5]
+[  2504.592 ms] C9 uyandı: A tamponunda öğe var (69.77 ms bekledi), A kilidi yine onda
+[  2504.595 ms] C9, A kilidini bıraktı
+[  2504.596 ms] C9 tüketti: #50 (değer 907) <- A [0/5]
+[  2514.661 ms] C2, B kilidini istiyor
+[  2514.669 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2514.673 ms] C2, B kilidini bıraktı
+[  2514.675 ms] C2 aktardı: #49 -> B [1/5]
+[  2514.676 ms] C2, A kilidini istiyor
+[  2514.677 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2514.677 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2514.690 ms] C3 uyandı: B tamponunda öğe var (2514.06 ms bekledi), B kilidi yine onda
+[  2514.691 ms] C3, B kilidini bıraktı
+[  2514.692 ms] C3 tüketti: #49 (değer 876) <- B [0/5]
+[  2514.744 ms] C9, A kilidini istiyor
+[  2514.746 ms] C9, A kilidini aldı (0.00 ms bekledi)
+[  2514.746 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2524.786 ms] C3, A kilidini istiyor
+[  2524.792 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2524.805 ms] C3, A kilidini bıraktı
+[  2524.807 ms] C3 aktardı: #49 -> A [1/5]
+[  2524.807 ms] C3, B kilidini istiyor
+[  2524.808 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2524.845 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2524.883 ms] C2 uyandı: A tamponunda öğe var (10.20 ms bekledi), A kilidi yine onda
+[  2524.889 ms] C2, A kilidini bıraktı
+[  2524.891 ms] C2 tüketti: #49 (değer 135) <- A [0/5]
+[  2535.036 ms] C2, B kilidini istiyor
+[  2535.047 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2535.063 ms] C2, B kilidini bıraktı
+[  2535.066 ms] C2 aktardı: #49 -> B [1/5]
+[  2535.067 ms] C2, A kilidini istiyor
+[  2535.068 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2535.069 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2535.085 ms] C3 uyandı: B tamponunda öğe var (10.24 ms bekledi), B kilidi yine onda
+[  2535.088 ms] C3, B kilidini bıraktı
+[  2535.089 ms] C3 tüketti: #49 (değer 948) <- B [0/5]
+[  2545.175 ms] C3, A kilidini istiyor
+[  2545.181 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2545.194 ms] C3, A kilidini bıraktı
+[  2545.196 ms] C3 aktardı: #49 -> A [1/5]
+[  2545.196 ms] C3, B kilidini istiyor
+[  2545.197 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2545.198 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2545.290 ms] C9 uyandı: A tamponunda öğe var (30.54 ms bekledi), A kilidi yine onda
+[  2545.295 ms] C9, A kilidini bıraktı
+[  2545.296 ms] C9 tüketti: #49 (değer 639) <- A [0/5]
+[  2555.402 ms] C9, A kilidini istiyor
+[  2555.408 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2555.409 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2604.611 ms] P1, A kilidini istiyor
+[  2604.619 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  2604.627 ms] P1, A kilidini bıraktı
+[  2604.628 ms] P1 üretti: #51 (değer 449) -> A [1/5]
+[  2604.635 ms] P2, A kilidini istiyor
+[  2604.652 ms] P2, A kilidini bekliyor (kilit C2'de)
+[  2604.636 ms] C2 uyandı: A tamponunda öğe var (69.57 ms bekledi), A kilidi yine onda
+[  2604.692 ms] C2, A kilidini bıraktı
+[  2604.693 ms] C2 tüketti: #51 (değer 449) <- A [0/5]
+[  2604.711 ms] P2, A kilidini aldı (0.08 ms bekledi)
+[  2604.721 ms] P2, A kilidini bıraktı
+[  2604.724 ms] P2 üretti: #52 (değer 886) -> A [1/5]
+[  2604.749 ms] C9 uyandı: A tamponunda öğe var (49.34 ms bekledi), A kilidi yine onda
+[  2604.751 ms] C9, A kilidini bıraktı
+[  2604.752 ms] C9 tüketti: #52 (değer 886) <- A [0/5]
+[  2614.801 ms] C2, B kilidini istiyor
+[  2614.816 ms] C2, B kilidini aldı (0.02 ms bekledi)
+[  2614.820 ms] C2, B kilidini bıraktı
+[  2614.821 ms] C2 aktardı: #51 -> B [1/5]
+[  2614.822 ms] C2, A kilidini istiyor
+[  2614.823 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2614.823 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2614.804 ms] C9, A kilidini istiyor
+[  2614.828 ms] C9, A kilidini aldı (0.03 ms bekledi)
+[  2614.829 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2614.833 ms] C3 uyandı: B tamponunda öğe var (69.63 ms bekledi), B kilidi yine onda
+[  2614.834 ms] C3, B kilidini bıraktı
+[  2614.835 ms] C3 tüketti: #51 (değer 146) <- B [0/5]
+[  2624.912 ms] C3, A kilidini istiyor
+[  2624.916 ms] C3, A kilidini aldı (0.00 ms bekledi)
+[  2624.927 ms] C3, A kilidini bıraktı
+[  2624.929 ms] C3 aktardı: #51 -> A [1/5]
+[  2624.930 ms] C3, B kilidini istiyor
+[  2624.931 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2624.931 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2624.996 ms] C2 uyandı: A tamponunda öğe var (10.17 ms bekledi), A kilidi yine onda
+[  2625.000 ms] C2, A kilidini bıraktı
+[  2625.002 ms] C2 tüketti: #51 (değer 25) <- A [0/5]
+[  2635.145 ms] C2, B kilidini istiyor
+[  2635.152 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2635.170 ms] C2, B kilidini bıraktı
+[  2635.172 ms] C2 aktardı: #51 -> B [1/5]
+[  2635.173 ms] C2, A kilidini istiyor
+[  2635.174 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2635.176 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2635.181 ms] C3 uyandı: B tamponunda öğe var (10.25 ms bekledi), B kilidi yine onda
+[  2635.183 ms] C3, B kilidini bıraktı
+[  2635.183 ms] C3 tüketti: #51 (değer 178) <- B [0/5]
+[  2645.263 ms] C3, A kilidini istiyor
+[  2645.267 ms] C3, A kilidini aldı (0.00 ms bekledi)
+[  2645.335 ms] C3, A kilidini bıraktı
+[  2645.336 ms] C3 aktardı: #51 -> A [1/5]
+[  2645.337 ms] C3, B kilidini istiyor
+[  2645.337 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2645.338 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2645.407 ms] C9 uyandı: A tamponunda öğe var (30.57 ms bekledi), A kilidi yine onda
+[  2645.411 ms] C9, A kilidini bıraktı
+[  2645.412 ms] C9 tüketti: #51 (değer 249) <- A [0/5]
+[  2655.501 ms] C9, A kilidini istiyor
+[  2655.506 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2655.507 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2656.088 ms] BLOKE: C1 522 ms'dir A tamponunda öğe bekliyor
+[  2656.090 ms] BLOKE: C10 502 ms'dir A tamponunda öğe bekliyor
+[  2704.747 ms] P1, A kilidini istiyor
+[  2704.755 ms] P1, A kilidini aldı (0.01 ms bekledi)
+[  2704.774 ms] P1, A kilidini bıraktı
+[  2704.776 ms] P1 üretti: #53 (değer 854) -> A [1/5]
+[  2704.850 ms] C2 uyandı: A tamponunda öğe var (69.67 ms bekledi), A kilidi yine onda
+[  2704.854 ms] C2, A kilidini bıraktı
+[  2704.854 ms] P2, A kilidini istiyor
+[  2704.856 ms] C2 tüketti: #53 (değer 854) <- A [0/5]
+[  2704.857 ms] P2, A kilidini aldı (0.00 ms bekledi)
+[  2704.861 ms] P2, A kilidini bıraktı
+[  2704.862 ms] P2 üretti: #54 (değer 33) -> A [1/5]
+[  2704.868 ms] C9 uyandı: A tamponunda öğe var (49.36 ms bekledi), A kilidi yine onda
+[  2704.869 ms] C9, A kilidini bıraktı
+[  2704.870 ms] C9 tüketti: #54 (değer 33) <- A [0/5]
+[  2714.958 ms] C2, B kilidini istiyor
+[  2714.968 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2714.968 ms] C9, A kilidini istiyor
+[  2714.974 ms] C2, B kilidini bıraktı
+[  2714.976 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2714.977 ms] C2 aktardı: #53 -> B [1/5]
+[  2714.978 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2714.985 ms] C3 uyandı: B tamponunda öğe var (69.65 ms bekledi), B kilidi yine onda
+[  2714.986 ms] C3, B kilidini bıraktı
+[  2714.987 ms] C3 tüketti: #53 (değer 981) <- B [0/5]
+[  2714.979 ms] C2, A kilidini istiyor
+[  2714.991 ms] C2, A kilidini aldı (0.01 ms bekledi)
+[  2714.992 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2725.085 ms] C3, A kilidini istiyor
+[  2725.092 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2725.107 ms] C3, A kilidini bıraktı
+[  2725.109 ms] C3 aktardı: #53 -> A [1/5]
+[  2725.109 ms] C3, B kilidini istiyor
+[  2725.110 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2725.111 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2725.156 ms] C9 uyandı: A tamponunda öğe var (10.17 ms bekledi), A kilidi yine onda
+[  2725.161 ms] C9, A kilidini bıraktı
+[  2725.163 ms] C9 tüketti: #53 (değer 870) <- A [0/5]
+[  2735.284 ms] C9, A kilidini istiyor
+[  2735.307 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2735.309 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2756.263 ms] BLOKE: C8 532 ms'dir B tamponunda öğe bekliyor
+[  2804.915 ms] P1, A kilidini istiyor
+[  2804.935 ms] P1, A kilidini aldı (0.02 ms bekledi)
+[  2804.941 ms] P1, A kilidini bıraktı
+[  2804.943 ms] P1 üretti: #56 (değer 749) -> A [1/5]
+[  2804.956 ms] C2 uyandı: A tamponunda öğe var (89.96 ms bekledi), A kilidi yine onda
+[  2804.957 ms] C2, A kilidini bıraktı
+[  2804.957 ms] C2 tüketti: #56 (değer 749) <- A [0/5]
+[  2804.915 ms] P2, A kilidini istiyor
+[  2804.969 ms] P2, A kilidini aldı (0.06 ms bekledi)
+[  2804.980 ms] P2, A kilidini bıraktı
+[  2804.982 ms] P2 üretti: #55 (değer 306) -> A [1/5]
+[  2804.996 ms] C9 uyandı: A tamponunda öğe var (69.69 ms bekledi), A kilidi yine onda
+[  2804.997 ms] C9, A kilidini bıraktı
+[  2804.998 ms] C9 tüketti: #55 (değer 306) <- A [0/5]
+[  2815.063 ms] C2, B kilidini istiyor
+[  2815.079 ms] C2, B kilidini aldı (0.02 ms bekledi)
+[  2815.084 ms] C2, B kilidini bıraktı
+[  2815.064 ms] C9, A kilidini istiyor
+[  2815.103 ms] C3 uyandı: B tamponunda öğe var (89.98 ms bekledi), B kilidi yine onda
+[  2815.104 ms] C3, B kilidini bıraktı
+[  2815.105 ms] C3 tüketti: #56 (değer 246) <- B [0/5]
+[  2815.108 ms] C9, A kilidini aldı (0.03 ms bekledi)
+[  2815.158 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2815.086 ms] C2 aktardı: #56 -> B [1/5]
+[  2815.178 ms] C2, A kilidini istiyor
+[  2815.179 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2815.179 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2825.226 ms] C3, A kilidini istiyor
+[  2825.234 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2825.246 ms] C3, A kilidini bıraktı
+[  2825.249 ms] C3 aktardı: #56 -> A [1/5]
+[  2825.249 ms] C3, B kilidini istiyor
+[  2825.250 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2825.251 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2825.276 ms] C9 uyandı: A tamponunda öğe var (10.11 ms bekledi), A kilidi yine onda
+[  2825.282 ms] C9, A kilidini bıraktı
+[  2825.284 ms] C9 tüketti: #56 (değer 725) <- A [0/5]
+[  2835.380 ms] C9, A kilidini istiyor
+[  2835.386 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2835.387 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2856.458 ms] BLOKE: C5 532 ms'dir B tamponunda öğe bekliyor
+[  2905.065 ms] P2, A kilidini istiyor
+[  2905.087 ms] P2, A kilidini aldı (0.02 ms bekledi)
+[  2905.094 ms] P2, A kilidini bıraktı
+[  2905.097 ms] P2 üretti: #57 (değer 840) -> A [1/5]
+[  2905.104 ms] C2 uyandı: A tamponunda öğe var (89.92 ms bekledi), A kilidi yine onda
+[  2905.106 ms] C2, A kilidini bıraktı
+[  2905.107 ms] C2 tüketti: #57 (değer 840) <- A [0/5]
+[  2905.069 ms] P1, A kilidini istiyor
+[  2905.121 ms] P1, A kilidini aldı (0.06 ms bekledi)
+[  2905.134 ms] P1, A kilidini bıraktı
+[  2905.137 ms] P1 üretti: #58 (değer 196) -> A [1/5]
+[  2905.156 ms] C9 uyandı: A tamponunda öğe var (69.77 ms bekledi), A kilidi yine onda
+[  2905.157 ms] C9, A kilidini bıraktı
+[  2905.158 ms] C9 tüketti: #58 (değer 196) <- A [0/5]
+[  2915.203 ms] C2, B kilidini istiyor
+[  2915.211 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2915.216 ms] C2, B kilidini bıraktı
+[  2915.217 ms] C2 aktardı: #57 -> B [1/5]
+[  2915.218 ms] C2, A kilidini istiyor
+[  2915.218 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2915.219 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2915.224 ms] C3 uyandı: B tamponunda öğe var (89.97 ms bekledi), B kilidi yine onda
+[  2915.225 ms] C3, B kilidini bıraktı
+[  2915.226 ms] C3 tüketti: #57 (değer 883) <- B [0/5]
+[  2915.228 ms] C9, A kilidini istiyor
+[  2915.235 ms] C9, A kilidini aldı (0.01 ms bekledi)
+[  2915.235 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2925.323 ms] C3, A kilidini istiyor
+[  2925.328 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2925.339 ms] C3, A kilidini bıraktı
+[  2925.340 ms] C3 aktardı: #57 -> A [1/5]
+[  2925.341 ms] C3, B kilidini istiyor
+[  2925.342 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2925.342 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2925.389 ms] C2 uyandı: A tamponunda öğe var (10.16 ms bekledi), A kilidi yine onda
+[  2925.394 ms] C2, A kilidini bıraktı
+[  2925.396 ms] C2 tüketti: #57 (değer 184) <- A [0/5]
+[  2935.484 ms] C2, B kilidini istiyor
+[  2935.491 ms] C2, B kilidini aldı (0.01 ms bekledi)
+[  2935.503 ms] C2, B kilidini bıraktı
+[  2935.505 ms] C2 aktardı: #57 -> B [1/5]
+[  2935.505 ms] C2, A kilidini istiyor
+[  2935.506 ms] C2, A kilidini aldı (0.00 ms bekledi)
+[  2935.507 ms] C2, A tamponu boş; A kilidini bırakıp bekliyor
+[  2935.530 ms] C3 uyandı: B tamponunda öğe var (10.18 ms bekledi), B kilidi yine onda
+[  2935.533 ms] C3, B kilidini bıraktı
+[  2935.534 ms] C3 tüketti: #57 (değer 291) <- B [0/5]
+[  2945.636 ms] C3, A kilidini istiyor
+[  2945.640 ms] C3, A kilidini aldı (0.01 ms bekledi)
+[  2945.653 ms] C3, A kilidini bıraktı
+[  2945.654 ms] C3 aktardı: #57 -> A [1/5]
+[  2945.655 ms] C3, B kilidini istiyor
+[  2945.655 ms] C3, B kilidini aldı (0.00 ms bekledi)
+[  2945.656 ms] C3, B tamponu boş; B kilidini bırakıp bekliyor
+[  2945.778 ms] C9 uyandı: A tamponunda öğe var (30.45 ms bekledi), A kilidi yine onda
+[  2945.782 ms] C9, A kilidini bıraktı
+[  2945.784 ms] C9 tüketti: #57 (değer 40) <- A [0/5]
+[  2955.870 ms] C9, A kilidini istiyor
+[  2955.908 ms] C9, A kilidini aldı (0.04 ms bekledi)
+[  2955.909 ms] C9, A tamponu boş; A kilidini bırakıp bekliyor
+[  2956.634 ms] BLOKE: C4 532 ms'dir B tamponunda öğe bekliyor
+[  5012.326 ms] Durum: üretilen 100, tüketilen 276, tamponlar A:0/5 B:0/5, bloke 7/12 iş parçacığı, kilitlenme 0
+[ 10023.183 ms] Durum: üretilen 200, tüketilen 1306, tamponlar A:0/5 B:0/5, bloke 7/12 iş parçacığı, kilitlenme 0
+[ 15032.617 ms] Durum: üretilen 300, tüketilen 2348, tamponlar A:0/5 B:1/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 20042.239 ms] Durum: üretilen 400, tüketilen 3390, tamponlar A:0/5 B:0/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 25005.255 ms] Durum: üretilen 498, tüketilen 4158, tamponlar A:0/5 B:0/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 30014.899 ms] Durum: üretilen 598, tüketilen 4716, tamponlar A:0/5 B:0/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 35027.697 ms] Durum: üretilen 698, tüketilen 5256, tamponlar A:0/5 B:0/5, bloke 10/12 iş parçacığı, kilitlenme 0
+[ 40038.819 ms] Durum: üretilen 798, tüketilen 5990, tamponlar A:0/5 B:0/5, bloke 10/12 iş parçacığı, kilitlenme 0
+[ 45049.151 ms] Durum: üretilen 898, tüketilen 7036, tamponlar A:0/5 B:0/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 50009.780 ms] Durum: üretilen 998, tüketilen 7612, tamponlar A:0/5 B:0/5, bloke 10/12 iş parçacığı, kilitlenme 0
+[ 55020.556 ms] Durum: üretilen 1098, tüketilen 8294, tamponlar A:0/5 B:0/5, bloke 8/12 iş parçacığı, kilitlenme 0
+[ 60031.339 ms] --- Süre doldu, iş parçacıkları durduruluyor ---
+[ 60081.769 ms] Tüm iş parçacıkları sonlandı
+[ 60081.813 ms] ==================== ÇALIŞMA RAPORU ====================
+[ 60081.815 ms] Süre: 60.03 sn, iş parçacığı: 12
+[ 60081.816 ms] ID    Tür     Üretilen Tüketilen Atılan  GeriAl  Kilit(ms)   Dolu(ms)   Boş(ms)   Bloke%
+[ 60081.818 ms] P1    üretici       599         0      0       0        1.5        0.0        0.0     0.0%
+[ 60081.819 ms] P2    üretici       599         0      0       0        1.7        0.0        0.0     0.0%
+[ 60081.821 ms] C1    aktarıcı      1984      1984      0       0        4.8        0.0    39935.9    66.5%
+[ 60081.822 ms] C2    aktarıcı      2091      2091      0       0        4.6        0.0    38858.6    64.7%
+[ 60081.823 ms] C3    aktarıcı       764       764      0       0        1.7        0.0    52289.7    87.1%
+[ 60081.824 ms] C4    aktarıcı       460       460      0       0        0.7        0.0    55366.7    92.2%
+[ 60081.826 ms] C5    aktarıcı       642       642      0       0        1.2        0.0    53524.6    89.2%
+[ 60081.827 ms] C6    aktarıcı       880       880      0       0        2.5        0.0    51109.9    85.1%
+[ 60081.828 ms] C7    aktarıcı       743       743      0       0        1.4        0.0    52498.7    87.5%
+[ 60081.845 ms] C8    aktarıcı       586       586      0       0        1.3        0.0    54087.2    90.1%
+[ 60081.847 ms] C9    tüketici         0       556      0       0        0.5        0.0    54409.7    90.6%
+[ 60081.848 ms] C10   tüketici         0       642      0       0        1.4        0.0    53542.1    89.2%
+[ 60081.849 ms] --- Tamponlar ---
+[ 60081.850 ms] Tampon A: eklenen 5273, çıkarılan 5273, son doluluk 0/5, en yüksek 2, ort. öğe bekleme 0.05 ms, kilit çekişmesi 359/10549 (%3.4)
+[ 60081.851 ms] Tampon B: eklenen 4075, çıkarılan 4075, son doluluk 0/5, en yüksek 2, ort. öğe bekleme 0.04 ms, kilit çekişmesi 299/8156 (%3.7)
+[ 60081.852 ms] --- Özet metrikler ---
+[ 60081.853 ms] Verim (throughput)           : 155.7 tüketim/sn (üretim 20.0 öğe/sn, sistemden çıkış 20.0 öğe/sn)
+[ 60081.854 ms] Ortalama öğe bekleme süresi  : 0.04 ms (öğenin tamponda kaldığı süre)
+[ 60081.855 ms] Ortalama kilit bekleme süresi: 0.001 ms (kilit alma başına)
+[ 60081.855 ms] Ortalama bloke olma oranı    : %70.2 (iş parçacığı başına süre içinde)
+[ 60081.856 ms] Kilit çekişmesi              : %3.5 (658 / 18705 kilit alma beklemeli)
+[ 60081.857 ms] Kilitlenme sayısı / sıklığı  : 0 (0.00 / dk), geri alma 0, atılan öğe 0
+[ 60081.881 ms] CPU kullanımı                : %1.6 (tek çekirdek; 2 çekirdeğe göre %0.8)
+[ 60081.881 ms] ========================================================

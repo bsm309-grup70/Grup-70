@@ -1,0 +1,261 @@
+[     0.089 ms] Üretici-tüketici sistemi başlıyor: config/deney5b.conf / deney5b
+[     0.098 ms] Yapılandırma: çalışma süresi 20 sn, iç içe kilit modu kapalı
+[     0.098 ms]   Tampon A : kapasite 5
+[     0.099 ms]   Tampon B : kapasite 5
+[     0.099 ms]   P1   üretici : her 100 ms'de A tamponuna üretir
+[     0.100 ms]   P2   üretici : her 100 ms'de A tamponuna üretir
+[     0.100 ms]   C1   tüketici: A'den tüketir, 10 ms işler, B'ye üretir
+[     0.101 ms]   C2   tüketici: A'den tüketir, 10 ms işler, B'ye üretir
+[     0.101 ms]   C3   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.101 ms]   C4   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.102 ms]   C5   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.102 ms]   C6   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.102 ms]   C7   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.103 ms]   C8   tüketici: B'den tüketir, 10 ms işler, A'ye üretir
+[     0.105 ms] --- Statik analiz ---
+[     0.106 ms] Döngüsel bağımlılık bulundu: A -> B -> A
+[     0.107 ms]   Döngüden çıkış yok: tüm tamponlar dolarsa kalıcı kilitlenme olur
+[     0.107 ms] --- Çalışma başladı (20 sn) ---
+[  1102.878 ms] !!! KİLİTLENME #1 tespit edildi: 8 iş parçacığı ilerleyemiyor (oluşalı ~60 ms, en uzun bekleyen 162 ms)
+[  1102.881 ms]   C1   tutuyor: -     bekliyor: B tamponunda yer
+[  1102.882 ms]   C2   tutuyor: -     bekliyor: B tamponunda yer
+[  1102.882 ms]   C3   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.883 ms]   C4   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.884 ms]   C5   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.884 ms]   C6   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.885 ms]   C7   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.885 ms]   C8   tutuyor: -     bekliyor: A tamponunda yer
+[  1102.886 ms]   Döngüsel bekleme: C1 -(B yeri)-> C3 -(A yeri)-> C1
+[  1102.887 ms]   Çözüm: C8 kurban seçildi; elindeki öğeyi bırakıp döngüsel beklemeyi kıracak
+[  1203.083 ms] !!! KİLİTLENME #2 tespit edildi: 9 iş parçacığı ilerleyemiyor (oluşalı ~59 ms, en uzun bekleyen 262 ms)
+[  1203.085 ms]   P1   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.086 ms]   C1   tutuyor: -     bekliyor: B tamponunda yer
+[  1203.087 ms]   C2   tutuyor: -     bekliyor: B tamponunda yer
+[  1203.088 ms]   C3   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.088 ms]   C4   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.089 ms]   C5   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.090 ms]   C6   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.090 ms]   C7   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.091 ms]   C8   tutuyor: -     bekliyor: A tamponunda yer
+[  1203.092 ms]   Döngüsel bekleme: C1 -(B yeri)-> C3 -(A yeri)-> C1
+[  1203.092 ms]   Çözüm: C8 kurban seçildi; elindeki öğeyi bırakıp döngüsel beklemeyi kıracak
+[  1303.273 ms] !!! KİLİTLENME #3 tespit edildi: 9 iş parçacığı ilerleyemiyor (oluşalı ~68 ms, en uzun bekleyen 362 ms)
+[  1303.276 ms]   P2   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.277 ms]   C1   tutuyor: -     bekliyor: B tamponunda yer
+[  1303.278 ms]   C2   tutuyor: -     bekliyor: B tamponunda yer
+[  1303.278 ms]   C3   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.279 ms]   C4   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.280 ms]   C5   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.280 ms]   C6   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.281 ms]   C7   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.281 ms]   C8   tutuyor: -     bekliyor: A tamponunda yer
+[  1303.282 ms]   Döngüsel bekleme: C1 -(B yeri)-> C3 -(A yeri)-> C1
+[  1303.283 ms]   Çözüm: C8 kurban seçildi; elindeki öğeyi bırakıp döngüsel beklemeyi kıracak
+[  1453.567 ms] !!! KİLİTLENME #4 tespit edildi: 9 iş parçacığı ilerleyemiyor (oluşalı ~82 ms, en uzun bekleyen 421 ms)
+[  1453.570 ms]   P2   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.570 ms]   C1   tutuyor: -     bekliyor: B tamponunda yer
+[  1453.605 ms]   C2   tutuyor: -     bekliyor: B tamponunda yer
+[  1453.606 ms]   C3   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.607 ms]   C4   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.607 ms]   C5   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.608 ms]   C6   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.608 ms]   C7   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.609 ms]   C8   tutuyor: -     bekliyor: A tamponunda yer
+[  1453.609 ms]   Döngüsel bekleme: C1 -(B yeri)-> C3 -(A yeri)-> C1
+[  1453.610 ms]   Çözüm: C8 kurban seçildi; elindeki öğeyi bırakıp döngüsel beklemeyi kıracak
+[  1553.773 ms] !!! KİLİTLENME #5 tespit edildi: 9 iş parçacığı ilerleyemiyor (oluşalı ~80 ms, en uzun bekleyen 521 ms)
+[  1553.774 ms]   P1   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.775 ms]   C1   tutuyor: -     bekliyor: B tamponunda yer
+[  1553.775 ms]   C2   tutuyor: -     bekliyor: B tamponunda yer
+[  1553.776 ms]   C3   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.777 ms]   C4   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.777 ms]   C5   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.778 ms]   C6   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.778 ms]   C7   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.779 ms]   C8   tutuyor: -     bekliyor: A tamponunda yer
+[  1553.779 ms]   Döngüsel bekleme: C1 -(B yeri)-> C3 -(A yeri)-> C1
+[  1553.780 ms]   Çözüm: C8 kurban seçildi; elindeki öğeyi bırakıp döngüsel beklemeyi kıracak
+[  1653.957 ms] !!! KİLİTLENME #6: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~87 ms | kurban C8
+[  1754.169 ms] !!! KİLİTLENME #7: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~54 ms | kurban C8
+[  1854.338 ms] !!! KİLİTLENME #8: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C8
+[  1954.528 ms] !!! KİLİTLENME #9: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C5
+[  2054.724 ms] !!! KİLİTLENME #10: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C8
+[  2154.908 ms] !!! KİLİTLENME #11: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~57 ms | kurban C5
+[  2255.152 ms] !!! KİLİTLENME #12: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C8
+[  2355.327 ms] !!! KİLİTLENME #13: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~69 ms | kurban C5
+[  2455.510 ms] !!! KİLİTLENME #14: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C8
+[  2655.899 ms] !!! KİLİTLENME #15: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~56 ms | kurban C8
+[  2756.412 ms] !!! KİLİTLENME #16: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~72 ms | kurban C8
+[  2856.636 ms] !!! KİLİTLENME #17: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~78 ms | kurban C5
+[  2956.887 ms] !!! KİLİTLENME #18: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~56 ms | kurban C8
+[  3057.071 ms] !!! KİLİTLENME #19: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~51 ms | kurban C8
+[  3257.453 ms] !!! KİLİTLENME #20: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~55 ms | kurban C8
+[  3357.646 ms] !!! KİLİTLENME #21: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~70 ms | kurban C8
+[  3457.888 ms] !!! KİLİTLENME #22: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~79 ms | kurban C8
+[  3608.095 ms] !!! KİLİTLENME #23: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~73 ms | kurban C8
+[  3708.304 ms] !!! KİLİTLENME #24: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~60 ms | kurban C8
+[  3808.484 ms] !!! KİLİTLENME #25: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~70 ms | kurban C8
+[  3958.829 ms] !!! KİLİTLENME #26: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~74 ms | kurban C8
+[  4059.116 ms] !!! KİLİTLENME #27: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~73 ms | kurban C8
+[  4159.357 ms] !!! KİLİTLENME #28: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~75 ms | kurban C8
+[  4309.741 ms] !!! KİLİTLENME #29: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~64 ms | kurban C8
+[  4460.074 ms] !!! KİLİTLENME #30: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~88 ms | kurban C8
+[  4560.337 ms] !!! KİLİTLENME #31: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~87 ms | kurban C8
+[  4660.528 ms] !!! KİLİTLENME #32: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~73 ms | kurban C8
+[  4760.764 ms] !!! KİLİTLENME #33: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~60 ms | kurban C8
+[  4961.146 ms] !!! KİLİTLENME #34: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~59 ms | kurban C8
+[  5009.825 ms] Durum: üretilen 52, tüketilen 609, tamponlar A:5/5 B:5/5, bloke 9/10 iş parçacığı, kilitlenme 34
+[  5061.357 ms] !!! KİLİTLENME #35: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~68 ms | kurban C8
+[  5161.653 ms] !!! KİLİTLENME #36: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~74 ms | kurban C8
+[  5261.866 ms] !!! KİLİTLENME #37: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~77 ms | kurban C8
+[  5362.043 ms] !!! KİLİTLENME #38: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C8
+[  5462.300 ms] !!! KİLİTLENME #39: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~53 ms | kurban C8
+[  5562.493 ms] !!! KİLİTLENME #40: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C8
+[  5662.701 ms] !!! KİLİTLENME #41: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~54 ms | kurban C7
+[  5762.892 ms] !!! KİLİTLENME #42: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~64 ms | kurban C8
+[  5863.059 ms] !!! KİLİTLENME #43: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~56 ms | kurban C7
+[  5963.273 ms] !!! KİLİTLENME #44: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C7
+[  6163.707 ms] !!! KİLİTLENME #45: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~50 ms | kurban C8
+[  6263.927 ms] !!! KİLİTLENME #46: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~69 ms | kurban C8
+[  6364.180 ms] !!! KİLİTLENME #47: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~69 ms | kurban C7
+[  6464.395 ms] !!! KİLİTLENME #48: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~56 ms | kurban C7
+[  6564.602 ms] !!! KİLİTLENME #49: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C7
+[  6714.895 ms] !!! KİLİTLENME #50: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C8
+[  6865.163 ms] !!! KİLİTLENME #51: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C5
+[  6965.338 ms] !!! KİLİTLENME #52: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C5
+[  7065.537 ms] !!! KİLİTLENME #53: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~58 ms | kurban C5
+[  7165.719 ms] !!! KİLİTLENME #54: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C7
+[  7265.915 ms] !!! KİLİTLENME #55: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C7
+[  7416.176 ms] !!! KİLİTLENME #56: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C7
+[  7516.377 ms] !!! KİLİTLENME #57: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~60 ms | kurban C7
+[  7616.577 ms] !!! KİLİTLENME #58: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~70 ms | kurban C7
+[  7716.783 ms] !!! KİLİTLENME #59: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C5
+[  7867.106 ms] !!! KİLİTLENME #60: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~85 ms | kurban C7
+[  7967.357 ms] !!! KİLİTLENME #61: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~57 ms | kurban C5
+[  8067.601 ms] !!! KİLİTLENME #62: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C5
+[  8167.897 ms] !!! KİLİTLENME #63: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~66 ms | kurban C5
+[  8268.104 ms] !!! KİLİTLENME #64: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~71 ms | kurban C5
+[  8368.279 ms] !!! KİLİTLENME #65: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C5
+[  8568.676 ms] !!! KİLİTLENME #66: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~59 ms | kurban C7
+[  8668.924 ms] !!! KİLİTLENME #67: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~70 ms | kurban C5
+[  8869.408 ms] !!! KİLİTLENME #68: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~51 ms | kurban C5
+[  8969.566 ms] !!! KİLİTLENME #69: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~73 ms | kurban C5
+[  9069.757 ms] !!! KİLİTLENME #70: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~65 ms | kurban C5
+[  9169.943 ms] !!! KİLİTLENME #71: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~75 ms | kurban C5
+[  9270.141 ms] !!! KİLİTLENME #72: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~76 ms | kurban C5
+[  9370.317 ms] !!! KİLİTLENME #73: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~57 ms | kurban C5
+[  9520.597 ms] !!! KİLİTLENME #74: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~78 ms | kurban C5
+[  9670.868 ms] !!! KİLİTLENME #75: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C6
+[  9821.235 ms] !!! KİLİTLENME #76: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~86 ms | kurban C6
+[  9921.429 ms] !!! KİLİTLENME #77: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~64 ms | kurban C6
+[ 10019.105 ms] Durum: üretilen 95, tüketilen 977, tamponlar A:5/5 B:5/5, bloke 9/10 iş parçacığı, kilitlenme 77
+[ 10071.717 ms] !!! KİLİTLENME #78: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~86 ms | kurban C6
+[ 10171.914 ms] !!! KİLİTLENME #79: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~73 ms | kurban C6
+[ 10272.089 ms] !!! KİLİTLENME #80: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C6
+[ 10472.466 ms] !!! KİLİTLENME #81: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~52 ms | kurban C6
+[ 10572.671 ms] !!! KİLİTLENME #82: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C6
+[ 10773.129 ms] !!! KİLİTLENME #83: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~57 ms | kurban C6
+[ 10973.519 ms] !!! KİLİTLENME #84: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~58 ms | kurban C5
+[ 11073.705 ms] !!! KİLİTLENME #85: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C6
+[ 11173.883 ms] !!! KİLİTLENME #86: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~71 ms | kurban C5
+[ 11274.009 ms] !!! KİLİTLENME #87: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C6
+[ 11474.369 ms] !!! KİLİTLENME #88: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~59 ms | kurban C6
+[ 11574.554 ms] !!! KİLİTLENME #89: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~61 ms | kurban C6
+[ 11674.715 ms] !!! KİLİTLENME #90: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C6
+[ 11774.910 ms] !!! KİLİTLENME #91: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C6
+[ 11925.267 ms] !!! KİLİTLENME #92: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~88 ms | kurban C6
+[ 12025.448 ms] !!! KİLİTLENME #93: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~78 ms | kurban C6
+[ 12125.627 ms] !!! KİLİTLENME #94: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~79 ms | kurban C6
+[ 12225.871 ms] !!! KİLİTLENME #95: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~88 ms | kurban C6
+[ 12326.061 ms] !!! KİLİTLENME #96: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~66 ms | kurban C6
+[ 12426.248 ms] !!! KİLİTLENME #97: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~74 ms | kurban C6
+[ 12626.646 ms] !!! KİLİTLENME #98: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~54 ms | kurban C5
+[ 12726.861 ms] !!! KİLİTLENME #99: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~75 ms | kurban C6
+[ 12827.050 ms] !!! KİLİTLENME #100: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~71 ms | kurban C6
+[ 12927.267 ms] !!! KİLİTLENME #101: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C6
+[ 13027.503 ms] !!! KİLİTLENME #102: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C6
+[ 13127.724 ms] !!! KİLİTLENME #103: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~65 ms | kurban C6
+[ 13227.953 ms] !!! KİLİTLENME #104: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~78 ms | kurban C6
+[ 13328.108 ms] !!! KİLİTLENME #105: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~82 ms | kurban C8
+[ 13528.540 ms] !!! KİLİTLENME #106: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~55 ms | kurban C8
+[ 13628.819 ms] !!! KİLİTLENME #107: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~58 ms | kurban C5
+[ 13729.098 ms] !!! KİLİTLENME #108: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~68 ms | kurban C8
+[ 13829.288 ms] !!! KİLİTLENME #109: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C5
+[ 14029.682 ms] !!! KİLİTLENME #110: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~55 ms | kurban C5
+[ 14129.953 ms] !!! KİLİTLENME #111: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~53 ms | kurban C5
+[ 14330.351 ms] !!! KİLİTLENME #112: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~53 ms | kurban C5
+[ 14430.538 ms] !!! KİLİTLENME #113: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C5
+[ 14530.738 ms] !!! KİLİTLENME #114: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~65 ms | kurban C5
+[ 14630.937 ms] !!! KİLİTLENME #115: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~56 ms | kurban C5
+[ 14731.146 ms] !!! KİLİTLENME #116: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C8
+[ 14831.335 ms] !!! KİLİTLENME #117: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~61 ms | kurban C8
+[ 14931.516 ms] !!! KİLİTLENME #118: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~66 ms | kurban C8
+[ 15028.558 ms] Durum: üretilen 136, tüketilen 1203, tamponlar A:5/5 B:5/5, bloke 9/10 iş parçacığı, kilitlenme 118
+[ 15031.689 ms] !!! KİLİTLENME #119: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~65 ms | kurban C5
+[ 15131.870 ms] !!! KİLİTLENME #120: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~67 ms | kurban C8
+[ 15232.064 ms] !!! KİLİTLENME #121: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~69 ms | kurban C5
+[ 15382.366 ms] !!! KİLİTLENME #122: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~76 ms | kurban C8
+[ 15482.549 ms] !!! KİLİTLENME #123: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C8
+[ 15582.776 ms] !!! KİLİTLENME #124: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C5
+[ 15682.973 ms] !!! KİLİTLENME #125: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C5
+[ 15783.156 ms] !!! KİLİTLENME #126: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~64 ms | kurban C7
+[ 15983.596 ms] !!! KİLİTLENME #127: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~58 ms | kurban C8
+[ 16133.897 ms] !!! KİLİTLENME #128: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~82 ms | kurban C8
+[ 16334.207 ms] !!! KİLİTLENME #129: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~53 ms | kurban C8
+[ 16434.343 ms] !!! KİLİTLENME #130: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~76 ms | kurban C8
+[ 16534.539 ms] !!! KİLİTLENME #131: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~58 ms | kurban C8
+[ 16634.736 ms] !!! KİLİTLENME #132: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C7
+[ 16835.093 ms] !!! KİLİTLENME #133: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~59 ms | kurban C8
+[ 16935.277 ms] !!! KİLİTLENME #134: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~51 ms | kurban C7
+[ 17035.469 ms] !!! KİLİTLENME #135: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~60 ms | kurban C8
+[ 17135.763 ms] !!! KİLİTLENME #136: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~58 ms | kurban C8
+[ 17336.108 ms] !!! KİLİTLENME #137: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~58 ms | kurban C8
+[ 17436.338 ms] !!! KİLİTLENME #138: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~55 ms | kurban C7
+[ 17536.512 ms] !!! KİLİTLENME #139: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~52 ms | kurban C8
+[ 17736.855 ms] !!! KİLİTLENME #140: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~53 ms | kurban C8
+[ 17837.019 ms] !!! KİLİTLENME #141: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C8
+[ 17987.259 ms] !!! KİLİTLENME #142: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~87 ms | kurban C7
+[ 18087.425 ms] !!! KİLİTLENME #143: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~53 ms | kurban C7
+[ 18187.595 ms] !!! KİLİTLENME #144: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C7
+[ 18287.774 ms] !!! KİLİTLENME #145: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~64 ms | kurban C7
+[ 18438.021 ms] !!! KİLİTLENME #146: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~83 ms | kurban C7
+[ 18538.234 ms] !!! KİLİTLENME #147: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~58 ms | kurban C7
+[ 18638.409 ms] !!! KİLİTLENME #148: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~68 ms | kurban C7
+[ 18738.635 ms] !!! KİLİTLENME #149: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~61 ms | kurban C8
+[ 18938.997 ms] !!! KİLİTLENME #150: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~54 ms | kurban C8
+[ 19039.191 ms] !!! KİLİTLENME #151: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~53 ms | kurban C8
+[ 19139.351 ms] !!! KİLİTLENME #152: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C8
+[ 19239.538 ms] !!! KİLİTLENME #153: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~62 ms | kurban C8
+[ 19339.701 ms] !!! KİLİTLENME #154: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~59 ms | kurban C7
+[ 19489.958 ms] !!! KİLİTLENME #155: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~63 ms | kurban C7
+[ 19690.344 ms] !!! KİLİTLENME #156: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 10 iş parçacığı, oluşalı ~54 ms | kurban C5
+[ 19790.764 ms] !!! KİLİTLENME #157: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~71 ms | kurban C7
+[ 19890.947 ms] !!! KİLİTLENME #158: C1 -(B yeri)-> C3 -(A yeri)-> C1 | 9 iş parçacığı, oluşalı ~68 ms | kurban C5
+[ 20038.821 ms] --- Süre doldu, iş parçacıkları durduruluyor ---
+[ 20045.896 ms] Tüm iş parçacıkları sonlandı
+[ 20045.937 ms] ==================== ÇALIŞMA RAPORU ====================
+[ 20045.939 ms] Süre: 20.04 sn, iş parçacığı: 10
+[ 20045.940 ms] ID    Tür     Üretilen Tüketilen Atılan  GeriAl  Kilit(ms)   Dolu(ms)   Boş(ms)   Bloke%
+[ 20045.943 ms] P1    üretici        86         0      0       0        0.7    11329.7        0.0    56.5%
+[ 20045.944 ms] P2    üretici        90         0      0       0        0.1    10936.2        0.0    54.6%
+[ 20045.946 ms] C1    aktarıcı       384       385      0       0        0.8    15993.9      150.0    80.6%
+[ 20045.947 ms] C2    aktarıcı       373       374      0       0        1.1    16104.3      150.3    81.1%
+[ 20045.949 ms] C3    aktarıcı       115       116      0       0        0.5    18441.3      423.0    94.1%
+[ 20045.950 ms] C4    aktarıcı       115       116      0       0        0.5    18370.1      494.3    94.1%
+[ 20045.951 ms] C5    aktarıcı        87       126     38       0        0.3    17897.2      455.5    91.6%
+[ 20045.952 ms] C6    aktarıcı        98       126     27       0        0.5    18016.1      463.5    92.2%
+[ 20045.954 ms] C7    aktarıcı        94       122     27       0        0.7    18063.1      432.5    92.3%
+[ 20045.955 ms] C8    aktarıcı        79       146     66       0        0.4    17334.6      496.1    89.0%
+[ 20045.956 ms] --- Tamponlar ---
+[ 20045.957 ms] Tampon A: eklenen 764, çıkarılan 759, son doluluk 5/5, en yüksek 5, ort. öğe bekleme 128.82 ms, kilit çekişmesi 49/1688 (%2.9)
+[ 20045.958 ms] Tampon B: eklenen 757, çıkarılan 752, son doluluk 5/5, en yüksek 5, ort. öğe bekleme 124.08 ms, kilit çekişmesi 12/1511 (%0.8)
+[ 20045.959 ms] --- Özet metrikler ---
+[ 20045.960 ms] Verim (throughput)           : 75.4 tüketim/sn (üretim 8.8 öğe/sn, sistemden çıkış 0.0 öğe/sn)
+[ 20045.961 ms] Ortalama öğe bekleme süresi  : 126.46 ms (öğenin tamponda kaldığı süre)
+[ 20045.962 ms] Ortalama kilit bekleme süresi: 0.002 ms (kilit alma başına)
+[ 20045.962 ms] Ortalama bloke olma oranı    : %82.6 (iş parçacığı başına süre içinde)
+[ 20045.963 ms] Kilit çekişmesi              : %1.9 (61 / 3199 kilit alma beklemeli)
+[ 20045.964 ms] Kilitlenme sayısı / sıklığı  : 158 (473.08 / dk), geri alma 0, atılan öğe 158
+[ 20045.965 ms] Ortalama tespit gecikmesi    : 64.5 ms (kilitlenmenin oluşmasından tespitine)
+[ 20045.965 ms] CPU kullanımı                : %1.0 (tek çekirdek; 2 çekirdeğe göre %0.5)
+[ 20045.991 ms] ========================================================

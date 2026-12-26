@@ -1,0 +1,41 @@
+[     0.277 ms] Üretici-tüketici sistemi başlıyor: config/deney1.conf / deney1
+[     0.290 ms] Yapılandırma: çalışma süresi 60 sn, iç içe kilit modu kapalı
+[     0.290 ms]   Tampon A : kapasite 6
+[     0.291 ms]   P1   üretici : her 10 ms'de A tamponuna üretir
+[     0.292 ms]   P2   üretici : her 10 ms'de A tamponuna üretir
+[     0.292 ms]   C1   tüketici: A'den tüketir, 10 ms işler
+[     0.292 ms]   C2   tüketici: A'den tüketir, 10 ms işler
+[     0.296 ms] --- Statik analiz ---
+[     0.297 ms] Tampon bağımlılık grafiğinde döngü yok
+[     0.298 ms] --- Çalışma başladı (60 sn) ---
+[  5012.135 ms] Durum: üretilen 987, tüketilen 987, tamponlar A:0/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 10023.819 ms] Durum: üretilen 1977, tüketilen 1976, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 15035.321 ms] Durum: üretilen 2967, tüketilen 2966, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 20048.561 ms] Durum: üretilen 3957, tüketilen 3956, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 25009.777 ms] Durum: üretilen 4935, tüketilen 4934, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 30022.218 ms] Durum: üretilen 5925, tüketilen 5924, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 35034.021 ms] Durum: üretilen 6913, tüketilen 6912, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 40047.488 ms] Durum: üretilen 7903, tüketilen 7902, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 45009.528 ms] Durum: üretilen 8883, tüketilen 8882, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 50022.412 ms] Durum: üretilen 9873, tüketilen 9872, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 55034.921 ms] Durum: üretilen 10863, tüketilen 10862, tamponlar A:1/6, bloke 0/4 iş parçacığı, kilitlenme 0
+[ 60049.297 ms] --- Süre doldu, iş parçacıkları durduruluyor ---
+[ 60097.425 ms] Tüm iş parçacıkları sonlandı
+[ 60097.481 ms] ==================== ÇALIŞMA RAPORU ====================
+[ 60097.484 ms] Süre: 60.05 sn, iş parçacığı: 4
+[ 60097.486 ms] ID    Tür     Üretilen Tüketilen Atılan  GeriAl  Kilit(ms)   Dolu(ms)   Boş(ms)   Bloke%
+[ 60097.489 ms] P1    üretici      5927         0      0       0        5.5        0.0        0.0     0.0%
+[ 60097.491 ms] P2    üretici      5926         0      0       0        6.0        0.0        0.0     0.0%
+[ 60097.493 ms] C1    tüketici         0      5926      0       0        5.0        0.0       29.9     0.1%
+[ 60097.495 ms] C2    tüketici         0      5926      0       0        4.8        0.0       31.7     0.1%
+[ 60097.496 ms] --- Tamponlar ---
+[ 60097.498 ms] Tampon A: eklenen 11853, çıkarılan 11852, son doluluk 1/6, en yüksek 3, ort. öğe bekleme 4.52 ms, kilit çekişmesi 196/23705 (%0.8)
+[ 60097.500 ms] --- Özet metrikler ---
+[ 60097.536 ms] Verim (throughput)           : 197.4 tüketim/sn (üretim 197.4 öğe/sn, sistemden çıkış 197.4 öğe/sn)
+[ 60097.537 ms] Ortalama öğe bekleme süresi  : 4.52 ms (öğenin tamponda kaldığı süre)
+[ 60097.538 ms] Ortalama kilit bekleme süresi: 0.001 ms (kilit alma başına)
+[ 60097.539 ms] Ortalama bloke olma oranı    : %0.0 (iş parçacığı başına süre içinde)
+[ 60097.540 ms] Kilit çekişmesi              : %0.8 (196 / 23705 kilit alma beklemeli)
+[ 60097.542 ms] Kilitlenme sayısı / sıklığı  : 0 (0.00 / dk), geri alma 0, atılan öğe 0
+[ 60097.543 ms] CPU kullanımı                : %1.0 (tek çekirdek; 2 çekirdeğe göre %0.5)
+[ 60097.543 ms] ========================================================
